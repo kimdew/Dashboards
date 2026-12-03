@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>아파트 매물 한눈 비교 · 2026-12-03</title>
+<title>아파트 매물 한눈 비교 · 2026-12-04</title>
 <style>
   :root{
     --teal:#3b5998; --teal-d:#1e3a5f; --teal-l:#e2e8f0; --teal-x:#f8fafc;
@@ -327,28 +327,43 @@
     .legend{margin-top:9px; font-size:11.5px;}
     td.walkcell{display:none;}
   }
+
+  /* ── 역 라벨 배지 ── */
+  .stn{display:inline-block; font-size:10.5px; font-weight:800; border-radius:5px; padding:1px 5px;
+    border:1px solid #c7d2fe; color:#3730a3; background:#eef2ff; white-space:nowrap; letter-spacing:-.2px;}
+  .stn.stn-seongnam{border-color:#99f6e4; color:#0f766e; background:#f0fdfa;}
+  tr.row[data-rg="bundang-seongnam"] td.region{background:#f0fdfa; color:#0f766e; border-right-color:#99f6e4; border-left:4px solid #0f766e;}
+  tr.row[data-rg="bundang-seongnam"].open td{background:#f7fefc;}
+  tr.row[data-rg="bundang-seongnam"] td.price.min{color:#0f766e;}
+  tr.static-det[data-rg="bundang-seongnam"] td{border-left:4px solid #0f766e;}
+  tr.static-det[data-rg="bundang-seongnam"] .panel h4{color:#0f766e;}
+  tr.static-det[data-rg="bundang-seongnam"] .panel h4 .bar{background:#0f766e;}
+  tr.static-det[data-rg="bundang-seongnam"] .deal .rank{background:#0f766e;} tr.static-det[data-rg="bundang-seongnam"] .deal .rank.g{background:#ccfbf1; color:#0f766e;}
+  tr.static-det[data-rg="bundang-seongnam"] .box{border-color:#ccfbf1;}
+  tr.static-det[data-rg="bundang-seongnam"] .btn{border-color:#0f766e !important; background:#0f766e !important; color:#fff !important;}
+  @media (max-width:820px){ tr.row[data-rg="bundang-seongnam"] td.region{border-left:0; box-shadow:inset 3px 0 0 #0f766e;} }
 </style>
 </head>
 <body>
 <div class="wrap">
 
   <header class="hero">
-    <div class="hero-top"><h1>수서 · 분당 · 수지 <span class="tag">매물 비교</span></h1><span class="last-upd" id="last-updated">Last updated: 2026-12-03 18:07 KST</span></div>
-    <p class="sub">13개 단지 29개 평형의 <b>매매 호가</b>와 <b>실거래가</b>를 한 표에 모았습니다. 행을 누르면 최저가 매물과 최근 실거래, 네이버 부동산 바로가기가 열립니다. 이번에 이매·야탑·구미·수지 생활권 주변 5개 단지(이매한신·아름4단지두산삼호·장미8단지현대·까치롯데,선경·신정8단지현대성우)를 추가하고 지역별 색을 적용했습니다.<br><span style="font-size:12.5px">※ 주황 배지 <b>역 도보 N분</b>은 가장 가까운 역까지 도보 10분 이상인 단지입니다(카카오맵 도보 경로 추정). 이매·장미마을(재건축 추진 단지)은 호가가 실거래보다 <b>10~20% 높게</b> 형성돼 있어 &lsquo;실거래 대비&rsquo; 칸을 함께 보셔야 합니다.</span></p>
+    <div class="hero-top"><h1>수서 · 분당 · 수지 <span class="tag">매물 비교</span></h1><span class="last-upd" id="last-updated">Last updated: 2026-12-04 08:46 KST</span></div>
+    <p class="sub">22개 단지 51개 평형의 <b>매매 호가</b>와 <b>실거래가</b>를 한 표에 모았습니다. 행을 누르면 최저가 매물과 최근 실거래, 네이버 부동산 바로가기가 열립니다. 이번에 <b>이매역·성남역 생활권 9개 단지</b>(이매금강·이매청구·이매진흥·아름1단지건영·아름5단지풍림 · 봇들9단지·봇들7단지·봇들4단지·봇들3단지)를 추가하고, 모든 이매·성남역 권역 단지에 <b>역 라벨 배지</b>(이매역/성남역 도보 N분)를 붙였습니다.<br><span style="font-size:12.5px">※ <b>이매역 도보</b>(남보라) · <b>성남역 도보</b>(청록) 배지는 카카오맵 도보 경로 추정 시간입니다. 10분 이상인 단지는 그대로 두고 배지로만 표시했습니다. 이매·장미마을(재건축 추진 단지)은 호가가 실거래보다 <b>10~20% 높게</b> 형성돼 있어 &lsquo;실거래 대비&rsquo; 칸을 함께 보셔야 합니다.</span></p>
     <div class="chips">
-      <span class="chip">기준일 <b>2026.12.03</b></span>
+      <span class="chip">기준일 <b>2026.12.04</b></span>
       <span class="chip">거래 <b>매매</b></span>
-      <span class="chip">실매물 <b id="c-total">316</b>건</span>
+      <span class="chip">실매물 <b id="c-total">495</b>건</span>
       <span class="chip">동일매물 묶기 <b>적용</b></span>
       <span class="chip">확인매물 + 협회매물 <b>통합</b></span>
-      <span class="chip">단지 <b>13곳</b> / 평형 <b>29개</b></span>
-    <div class="legend"><span><i style="background:#1e3a5f"></i>강남 수서</span><span><i style="background:#15803d"></i>성남 분당</span><span><i style="background:#b91c1c"></i>용인 수지</span><span style="color:#b45309"><i style="background:#fbbf24"></i>역 도보 10분 이상</span></div>
+      <span class="chip">단지 <b>22곳</b> / 평형 <b>51개</b></span>
+    <div class="legend"><span><i style="background:#1e3a5f"></i>강남 수서</span><span><i style="background:#15803d"></i>성남 분당</span><span><i style="background:#0f766e"></i>분당 삼평(성남역)</span><span><i style="background:#b91c1c"></i>용인 수지</span><span style="color:#b45309"><i style="background:#fbbf24"></i>역 도보 10분 이상</span></div>
     </div>
     <div class="kpis">
       <a href="#row-28" class="kpi hi kpi-link"><div class="k">최저 매물가 <span class="go">바로가기 ↓</span></div><div class="v" id="k-min">11억 5,000 <small>신정8단지현대성우 25평</small></div></a>
-      <div class="kpi"><div class="k">전체 매물평균</div><div class="v" id="k-avg">16억 5,200</div></div>
+      <div class="kpi"><div class="k">전체 매물평균</div><div class="v" id="k-avg">18억 8,600</div></div>
       <a href="#row-8" class="kpi kpi-link"><div class="k">실거래 대비 가장 낮은 곳 <span class="go">바로가기 ↓</span></div><div class="v" id="k-gap" style="font-size:15px">장미1단지동부 32평 <small style="color:#2563eb">-10.9%</small></div></a>
-      <div class="kpi"><div class="k">표시 평형 수</div><div class="v" id="k-rows">29<small>개 평형 · 316건</small></div></div>
+      <div class="kpi"><div class="k">표시 평형 수</div><div class="v" id="k-rows">51<small>개 평형 · 495건</small></div></div>
     </div>
   </header>
 
@@ -441,7 +456,7 @@
 <tr class="row" data-rg="bundang-imae" id="row-1">
       <td class="region">분당<br>이매</td>
       <td class="age">33년<span class="hh-sub">1,162세대</span></td>
-      <td class="name">이매삼성 <span class="py py-s">21평</span><div class="meta-tags"><span class="walk w2">역 도보 19분</span> <span class="redev win">★ 재건축 선정</span></div><span class="ty">아파트 · 27개동 · 74.3 / 59.5㎡</span></td>
+      <td class="name">이매삼성 <span class="py py-s">21평</span><div class="meta-tags"><span class="stn stn-seongnam">성남역 도보 28분</span><span class="stn stn-ima">이매역 도보 19분</span> <span class="redev win">★ 재건축 선정</span></div><span class="ty">아파트 · 27개동 · 74.3 / 59.5㎡</span></td>
       <td class="price min">16억 3,000 <span class="flr warn-flr">5/5층(탑층)</span></td>
       <td class="price avg">16억 5,700</td>
       <td class="deals3"><div class="dline"><b>14억 6,000</b> <span class="dmeta">26.06.06·5층</span></div><div class="dline"><b>12억 800</b> <span class="out">이상거래</span> <span class="dmeta">26.05.15·4층</span></div><div class="dline"><b>15억 4,800</b> <span class="dmeta">26.03.23·3층</span></div></td>
@@ -502,7 +517,7 @@
 <tr class="row" data-rg="bundang-imae" id="row-2">
       <td class="region">분당<br>이매</td>
       <td class="age">33년<span class="hh-sub">1,162세대</span></td>
-      <td class="name">이매삼성 <span class="py py-m">27평</span><div class="meta-tags"><span class="walk w2">역 도보 19분</span> <span class="redev win">★ 재건축 선정</span></div><span class="ty">아파트 · 27개동 · 91 / 73.25㎡</span></td>
+      <td class="name">이매삼성 <span class="py py-m">27평</span><div class="meta-tags"><span class="stn stn-seongnam">성남역 도보 28분</span><span class="stn stn-ima">이매역 도보 19분</span> <span class="redev win">★ 재건축 선정</span></div><span class="ty">아파트 · 27개동 · 91 / 73.25㎡</span></td>
       <td class="price min">18억 <span class="flr">중/13층</span></td>
       <td class="price avg">18억 5,700</td>
       <td class="deals3"><div class="dline"><b>16억 5,000</b> <span class="dmeta">26.11.24·9층</span></div><div class="dline"><b>17억</b> <span class="dmeta">26.10.28·6층</span></div><div class="dline"><b>17억 2,000</b> <span class="dmeta">26.08.14·4층</span></div></td>
@@ -563,7 +578,7 @@
 <tr class="row" data-rg="bundang-imae" id="row-3">
       <td class="region">분당<br>이매</td>
       <td class="age">33년<span class="hh-sub">1,162세대</span></td>
-      <td class="name">이매삼성 <span class="py py-l">32평</span><div class="meta-tags"><span class="walk w2">역 도보 19분</span> <span class="redev win">★ 재건축 선정</span></div><span class="ty">아파트 · 27개동 · 106 / 84.94㎡</span></td>
+      <td class="name">이매삼성 <span class="py py-l">32평</span><div class="meta-tags"><span class="stn stn-seongnam">성남역 도보 28분</span><span class="stn stn-ima">이매역 도보 19분</span> <span class="redev win">★ 재건축 선정</span></div><span class="ty">아파트 · 27개동 · 106 / 84.94㎡</span></td>
       <td class="price min">19억 5,000 <span class="flr warn-flr">15/15층(탑층)</span></td>
       <td class="price avg">20억 6,800</td>
       <td class="deals3"><div class="dline"><b>17억 7,000</b> <span class="dmeta">26.08.17·1층</span></div><div class="dline"><b>18억 4,900</b> <span class="dmeta">26.05.16·11층</span></div><div class="dline"><b>17억</b> <span class="dmeta">26.03.14·5층</span></div></td>
@@ -624,7 +639,7 @@
 <tr class="row" data-rg="bundang-imae" id="row-4">
       <td class="region">분당<br>이매</td>
       <td class="age">32년<span class="hh-sub">572세대</span></td>
-      <td class="name">이매삼환 <span class="py py-s">23평</span><div class="meta-tags"><span class="walk w1">역 도보 12분</span> <span class="redev win">★ 재건축 선정</span></div><span class="ty">아파트 · 10개동 · 76.6 / 59㎡</span></td>
+      <td class="name">이매삼환 <span class="py py-s">23평</span><div class="meta-tags"><span class="stn stn-seongnam">성남역 도보 26분</span><span class="stn stn-ima">이매역 도보 12분</span> <span class="redev win">★ 재건축 선정</span></div><span class="ty">아파트 · 10개동 · 76.6 / 59㎡</span></td>
       <td class="price min">17억 2,000 <span class="flr">8/10층</span></td>
       <td class="price avg">17억 2,000</td>
       <td class="deals3"><div class="dline"><b>14억 2,000</b> <span class="dmeta">26.05.08·8층</span></div><div class="dline"><b>13억 6,000</b> <span class="dmeta">25.10.01·3층</span></div><div class="dline"><b>11억 1,500</b> <span class="out">이상거래</span> <span class="dmeta">25.06.20·5층</span></div></td>
@@ -678,7 +693,7 @@
 <tr class="row" data-rg="bundang-imae" id="row-5">
       <td class="region">분당<br>이매</td>
       <td class="age">32년<span class="hh-sub">572세대</span></td>
-      <td class="name">이매삼환 <span class="py py-l">31평</span><div class="meta-tags"><span class="walk w1">역 도보 12분</span> <span class="redev win">★ 재건축 선정</span></div><span class="ty">아파트 · 10개동 · 103 / 84㎡</span></td>
+      <td class="name">이매삼환 <span class="py py-l">31평</span><div class="meta-tags"><span class="stn stn-seongnam">성남역 도보 26분</span><span class="stn stn-ima">이매역 도보 12분</span> <span class="redev win">★ 재건축 선정</span></div><span class="ty">아파트 · 10개동 · 103 / 84㎡</span></td>
       <td class="price min">18억 5,000 <span class="flr">7/20층</span></td>
       <td class="price avg">20억 3,400</td>
       <td class="deals3"><div class="dline"><b>13억</b> <span class="out">이상거래</span> <span class="dmeta">26.11.09·4층</span></div><div class="dline"><b>18억 5,000</b> <span class="dmeta">26.10.01·13층</span></div><div class="dline"><b>18억 8,000</b> <span class="dmeta">26.06.27·14층</span></div></td>
@@ -729,6 +744,1263 @@
                 <div class="actions">
                   <a class="btn" href="https://new.land.naver.com/complexes/2510" target="_blank" rel="noopener">네이버 부동산 단지 열기 ↗</a>
                   <a class="btn ghost" href="https://new.land.naver.com/complexes/2510" target="_blank" rel="noopener">매물 목록 보기</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </details>
+      </td>
+    </tr>
+<tr class="row" data-rg="bundang-imae" id="row-29">
+      <td class="region">분당<br>이매</td>
+      <td class="age">35년<span class="hh-sub">588세대</span></td>
+      <td class="name">이매금강 <span class="py py-s">21평</span><div class="meta-tags"><span class="stn stn-seongnam">성남역 도보 18분</span><span class="stn stn-ima">이매역 도보 28분</span></div><span class="ty">아파트 · 7개동 · 70.47 / 50.82㎡</span></td>
+      <td class="price min">17억 1,000 <span class="flr warn-flr">6/15층</span></td>
+      <td class="price avg">17억 1,000</td>
+      <td class="deals3"><div class="dline"><b>12억 4,000</b> <span class="dmeta">25.12.31·9층</span></div><div class="dline"><b>10억</b> <span class="dmeta">25.06.11·1층</span></div><div class="dline"><b>10억</b> <span class="dmeta">25.06.07·15층</span></div></td>
+      <td class="gap up">+37.9%</td>
+      <td class="hh n">2건</td>
+      </tr>
+<tr class="static-det" data-rg="bundang-imae">
+      <td colspan="8">
+        <details class="det-acc">
+          <summary>최저 매물 · 실거래 상세 보기 (이매금강 21평)</summary>
+          <div class="panel" style="display:block; padding:12px 14px 16px;">
+            <div class="warn">70㎡(21평)형은 2026년 실거래가 없고 최근 실거래가 2025.12(12억 4,000)입니다. 최저 호가 17억 1,000이 실거래·시세(12억 3,000~14억)보다 22~39% 높아 실제 거래가와 차이가 클 수 있습니다.</div>
+            <div class="grid2" style="margin-top:10px">
+              <div class="box">
+                <h4><span class="bar"></span>최저가 매물 TOP 3</h4>
+                <div class="deal">
+              <div class="rank ">1</div>
+              <div class="body">
+                <div class="t1"><span class="p">17억 1,000</span> <span class="loc">107동 · 6/15층 · 남동향</span></div>
+                <div class="feat">기본깨끗,입주협의,서현역.광역버스.GTX인접,상권편리</div>
+                <div class="meta"><span>청구공인중개사 사무소</span><span>확인매물 26.11.05.</span></div>
+              </div>
+            </div><div class="deal">
+              <div class="rank g">2</div>
+              <div class="body">
+                <div class="t1"><span class="p">17억 1,000</span> <span class="loc">107동 · 6/15층 · 남동향</span></div>
+                <div class="feat">25년이상 방두개 화장실한개 중층</div>
+                <div class="meta"><span>중개사2곳(집주인)</span><span>확인매물 26.12.02.</span></div>
+              </div>
+            </div>
+              </div>
+              <div class="box">
+                <h4><span class="bar"></span>실거래 · 시세</h4>
+                <div class="rrow"><span class="k">최근 실거래</span><span class="v">12억 4,000 (2025.12.31, 9층)</span></div>
+                <div class="rrow"><span class="k">최근 3건</span><span class="v">2025.12.31 · 12억 4,000 · 9층</span></div><div class="rrow"><span class="k">&nbsp;</span><span class="v">2025.06.11 · 10억 · 1층</span></div><div class="rrow"><span class="k">&nbsp;</span><span class="v">2025.06.07 · 10억 · 15층</span></div>
+                <div class="rrow"><span class="k">한국부동산원 시세</span><span class="v">12억 3,000~14억</span></div>
+                <div class="rrow"><span class="k">전세가율</span><span class="v">37%</span></div>
+                <div class="rrow"><span class="k">매물 수 / 단지 세대수</span><span class="v">2건 / 588세대</span></div>
+                <div class="rrow"><span class="k">공급 / 전용</span><span class="v">70.47㎡ / 50.82㎡</span></div>
+                <div class="rrow"><span class="k">사용승인일</span><span class="v">1992.07.25 (35년차)</span></div>
+                <div class="actions">
+                  <a class="btn" href="https://new.land.naver.com/complexes/2445" target="_blank" rel="noopener">네이버 부동산 단지 열기 ↗</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </details>
+      </td>
+    </tr>
+<tr class="row" data-rg="bundang-imae" id="row-30">
+      <td class="region">분당<br>이매</td>
+      <td class="age">35년<span class="hh-sub">588세대</span></td>
+      <td class="name">이매금강 <span class="py py-l">30평</span><div class="meta-tags"><span class="stn stn-seongnam">성남역 도보 18분</span><span class="stn stn-ima">이매역 도보 28분</span></div><span class="ty">아파트 · 7개동 · 101 / 84.42㎡</span></td>
+      <td class="price min">18억 7,000 <span class="flr warn-flr">1/18층</span></td>
+      <td class="price avg">20억 2,000</td>
+      <td class="deals3"><div class="dline"><b>19억 6,000</b> <span class="dmeta">26.11.11·20층</span></div><div class="dline"><b>19억 2,500</b> <span class="dmeta">26.10.30·8층</span></div><div class="dline"><b>19억 1,000</b> <span class="dmeta">26.10.12·4층</span></div></td>
+      <td class="gap down">-4.6%</td>
+      <td class="hh n">7건</td>
+      </tr>
+<tr class="static-det" data-rg="bundang-imae">
+      <td colspan="8">
+        <details class="det-acc">
+          <summary>최저 매물 · 실거래 상세 보기 (이매금강 30평)</summary>
+          <div class="panel" style="display:block; padding:12px 14px 16px;">
+            
+            <div class="grid2" style="margin-top:0">
+              <div class="box">
+                <h4><span class="bar"></span>최저가 매물 TOP 3</h4>
+                <div class="deal">
+              <div class="rank ">1</div>
+              <div class="body">
+                <div class="t1"><span class="p">18억 7,000</span> <span class="loc">101동 · 1/18층 · 남동향</span></div>
+                <div class="feat">세안고 매매 교통 굿 (급매)</div>
+                <div class="meta"><span>금강공인중개사사무소</span><span>확인매물 26.12.03. 중개사7곳·직거래1곳</span></div>
+              </div>
+            </div><div class="deal">
+              <div class="rank g">2</div>
+              <div class="body">
+                <div class="t1"><span class="p">20억</span> <span class="loc">101동 · 10/18층 · 남동향</span></div>
+                <div class="feat">입주가능 올수리깨끗 추천매물</div>
+                <div class="meta"><span>LG공인중개사사무소</span><span>확인매물 26.11.19.</span></div>
+              </div>
+            </div><div class="deal">
+              <div class="rank g">3</div>
+              <div class="body">
+                <div class="t1"><span class="p">21억</span> <span class="loc">103동 · 15/23층 · 남동향</span></div>
+                <div class="feat">정상입주,전체올수리,작은방확장,교통편리</div>
+                <div class="meta"><span>명성공인중개사사무소</span><span>확인매물 26.11.17.</span></div>
+              </div>
+            </div>
+              </div>
+              <div class="box">
+                <h4><span class="bar"></span>실거래 · 시세</h4>
+                <div class="rrow"><span class="k">최근 실거래</span><span class="v">19억 6,000 (2026.11.11, 20층)</span></div>
+                <div class="rrow"><span class="k">최근 3건</span><span class="v">2026.11.11 · 19억 6,000 · 20층</span></div><div class="rrow"><span class="k">&nbsp;</span><span class="v">2026.10.30 · 19억 2,500 · 8층</span></div><div class="rrow"><span class="k">&nbsp;</span><span class="v">2026.10.12 · 19억 1,000 · 4층</span></div>
+                <div class="rrow"><span class="k">한국부동산원 시세</span><span class="v">17억 3,000~19억</span></div>
+                <div class="rrow"><span class="k">전세가율</span><span class="v">37~39%</span></div>
+                <div class="rrow"><span class="k">매물 수 / 단지 세대수</span><span class="v">7건 / 588세대</span></div>
+                <div class="rrow"><span class="k">공급 / 전용</span><span class="v">101.0㎡ / 84.42㎡</span></div>
+                <div class="rrow"><span class="k">사용승인일</span><span class="v">1992.07.25 (35년차)</span></div>
+                <div class="actions">
+                  <a class="btn" href="https://new.land.naver.com/complexes/2445" target="_blank" rel="noopener">네이버 부동산 단지 열기 ↗</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </details>
+      </td>
+    </tr>
+<tr class="row" data-rg="bundang-imae" id="row-31">
+      <td class="region">분당<br>이매</td>
+      <td class="age">35년<span class="hh-sub">588세대</span></td>
+      <td class="name">이매금강 <span class="py py-l">36평</span><div class="meta-tags"><span class="stn stn-seongnam">성남역 도보 18분</span><span class="stn stn-ima">이매역 도보 28분</span></div><span class="ty">아파트 · 7개동 · 119 / 99.17㎡</span></td>
+      <td class="price min">22억 5,000 <span class="flr warn-flr">1/15층</span></td>
+      <td class="price avg">22억 8,300</td>
+      <td class="deals3"><div class="dline"><b>18억 4,500</b> <span class="dmeta">26.01.29·2층</span></div><div class="dline"><b>19억</b> <span class="dmeta">26.01.26·7층</span></div><div class="dline"><b>18억 9,500</b> <span class="dmeta">26.01.17·14층</span></div></td>
+      <td class="gap up">+22.0%</td>
+      <td class="hh n">3건</td>
+      </tr>
+<tr class="static-det" data-rg="bundang-imae">
+      <td colspan="8">
+        <details class="det-acc">
+          <summary>최저 매물 · 실거래 상세 보기 (이매금강 36평)</summary>
+          <div class="panel" style="display:block; padding:12px 14px 16px;">
+            <div class="warn">119㎡(36평)형은 최근 실거래 2026.01(18억 4,500)로 호가(22억 5,000~23억)보다 20% 안팎 낮습니다.</div>
+            <div class="grid2" style="margin-top:10px">
+              <div class="box">
+                <h4><span class="bar"></span>최저가 매물 TOP 3</h4>
+                <div class="deal">
+              <div class="rank ">1</div>
+              <div class="body">
+                <div class="t1"><span class="p">22억 5,000</span> <span class="loc">106동 · 1/15층 · 남동향</span></div>
+                <div class="feat">1층 방네개이상 화장실두개</div>
+                <div class="meta"><span>중개사2곳(집주인)</span><span>확인매물 26.11.26.</span></div>
+              </div>
+            </div><div class="deal">
+              <div class="rank g">2</div>
+              <div class="body">
+                <div class="t1"><span class="p">23억</span> <span class="loc">106동 · 9/15층 · 남동향</span></div>
+                <div class="feat">방네개이상 화장실두개 중층</div>
+                <div class="meta"><span>중개사2곳</span><span>확인매물 26.12.01.</span></div>
+              </div>
+            </div><div class="deal">
+              <div class="rank g">3</div>
+              <div class="body">
+                <div class="t1"><span class="p">23억</span> <span class="loc">106동 · 9/15층 · 남동향</span></div>
+                <div class="feat">방네개이상 화장실두개 중층</div>
+                <div class="meta"><span>중개사3곳</span><span>확인매물 26.11.25.</span></div>
+              </div>
+            </div>
+              </div>
+              <div class="box">
+                <h4><span class="bar"></span>실거래 · 시세</h4>
+                <div class="rrow"><span class="k">최근 실거래</span><span class="v">18억 4,500 (2026.01.29, 2층)</span></div>
+                <div class="rrow"><span class="k">최근 3건</span><span class="v">2026.01.29 · 18억 4,500 · 2층</span></div><div class="rrow"><span class="k">&nbsp;</span><span class="v">2026.01.26 · 19억 · 7층</span></div><div class="rrow"><span class="k">&nbsp;</span><span class="v">2026.01.17 · 18억 9,500 · 14층</span></div>
+                <div class="rrow"><span class="k">한국부동산원 시세</span><span class="v">18억~19억 5,000</span></div>
+                <div class="rrow"><span class="k">전세가율</span><span class="v">38~41%</span></div>
+                <div class="rrow"><span class="k">매물 수 / 단지 세대수</span><span class="v">3건 / 588세대</span></div>
+                <div class="rrow"><span class="k">공급 / 전용</span><span class="v">119.0㎡ / 99.17㎡</span></div>
+                <div class="rrow"><span class="k">사용승인일</span><span class="v">1992.07.25 (35년차)</span></div>
+                <div class="actions">
+                  <a class="btn" href="https://new.land.naver.com/complexes/2445" target="_blank" rel="noopener">네이버 부동산 단지 열기 ↗</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </details>
+      </td>
+    </tr>
+<tr class="row" data-rg="bundang-imae" id="row-32">
+      <td class="region">분당<br>이매</td>
+      <td class="age">35년<span class="hh-sub">710세대</span></td>
+      <td class="name">이매청구 <span class="py py-s">24평</span><div class="meta-tags"><span class="stn stn-seongnam">성남역 도보 14분</span><span class="stn stn-ima">이매역 도보 21분</span></div><span class="ty">아파트 · 13개동 · 80.13 / 59.0㎡</span></td>
+      <td class="price min">16억 2,000 <span class="flr warn-flr">2/13층</span></td>
+      <td class="price avg">16억 8,600</td>
+      <td class="deals3"><div class="dline"><b>17억</b> <span class="dmeta">26.11.20·9층</span></div><div class="dline"><b>16억 5,000</b> <span class="dmeta">26.09.08·2층</span></div><div class="dline"><b>16억 7,500</b> <span class="dmeta">26.08.14·7층</span></div></td>
+      <td class="gap down">-4.7%</td>
+      <td class="hh n">10건</td>
+      </tr>
+<tr class="static-det" data-rg="bundang-imae">
+      <td colspan="8">
+        <details class="det-acc">
+          <summary>최저 매물 · 실거래 상세 보기 (이매청구 24평)</summary>
+          <div class="panel" style="display:block; padding:12px 14px 16px;">
+            
+            <div class="grid2" style="margin-top:0">
+              <div class="box">
+                <h4><span class="bar"></span>최저가 매물 TOP 3</h4>
+                <div class="deal">
+              <div class="rank ">1</div>
+              <div class="body">
+                <div class="t1"><span class="p">16억 2,000</span> <span class="loc">609동 · 2/13층 · 동향</span></div>
+                <div class="feat">올수리·방세개·화장실한개</div>
+                <div class="meta"><span>중개사13곳</span><span>확인매물 26.12.03.</span></div>
+              </div>
+            </div><div class="deal">
+              <div class="rank g">2</div>
+              <div class="body">
+                <div class="t1"><span class="p">16억 2,000</span> <span class="loc">609동 · 2/13층 · 동향</span></div>
+                <div class="feat">올수리·입주가능·GTX인접·이매역</div>
+                <div class="meta"><span>명성공인중개사사무소</span><span>확인매물 26.11.25.</span></div>
+              </div>
+            </div><div class="deal">
+              <div class="rank g">3</div>
+              <div class="body">
+                <div class="t1"><span class="p">16억 2,000</span> <span class="loc">612동 · 1/13층 · 동향</span></div>
+                <div class="feat">올수리·1층·방세개</div>
+                <div class="meta"><span>중개사5곳</span><span>확인매물 26.12.02.</span></div>
+              </div>
+            </div>
+              </div>
+              <div class="box">
+                <h4><span class="bar"></span>실거래 · 시세</h4>
+                <div class="rrow"><span class="k">최근 실거래</span><span class="v">17억 (2026.11.20, 9층)</span></div>
+                <div class="rrow"><span class="k">최근 3건</span><span class="v">2026.11.20 · 17억 · 9층</span></div><div class="rrow"><span class="k">&nbsp;</span><span class="v">2026.09.08 · 16억 5,000 · 2층</span></div><div class="rrow"><span class="k">&nbsp;</span><span class="v">2026.08.14 · 16억 7,500 · 7층</span></div>
+                <div class="rrow"><span class="k">한국부동산원 시세</span><span class="v">15억 5,000~16억 8,000</span></div>
+                <div class="rrow"><span class="k">전세가율</span><span class="v">37~38%</span></div>
+                <div class="rrow"><span class="k">매물 수 / 단지 세대수</span><span class="v">10건 / 710세대</span></div>
+                <div class="rrow"><span class="k">공급 / 전용</span><span class="v">80.13㎡ / 59.0㎡</span></div>
+                <div class="rrow"><span class="k">사용승인일</span><span class="v">1992.08.31 (35년차)</span></div>
+                <div class="actions">
+                  <a class="btn" href="https://new.land.naver.com/complexes/2555" target="_blank" rel="noopener">네이버 부동산 단지 열기 ↗</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </details>
+      </td>
+    </tr>
+<tr class="row" data-rg="bundang-imae" id="row-33">
+      <td class="region">분당<br>이매</td>
+      <td class="age">35년<span class="hh-sub">710세대</span></td>
+      <td class="name">이매청구 <span class="py py-l">32평</span><div class="meta-tags"><span class="stn stn-seongnam">성남역 도보 14분</span><span class="stn stn-ima">이매역 도보 21분</span></div><span class="ty">아파트 · 13개동 · 106 / 84㎡</span></td>
+      <td class="price min">20억 3,000 <span class="flr warn-flr">10/14층</span></td>
+      <td class="price avg">21억</td>
+      <td class="deals3"><div class="dline"><b>21억 8,000</b> <span class="dmeta">26.09.01·8층</span></div><div class="dline"><b>22억 1,000</b> <span class="dmeta">26.07.14·14층</span></div><div class="dline"><b>16억 9,000</b> <span class="dmeta">26.05.15·7층</span></div></td>
+      <td class="gap down">-6.9%</td>
+      <td class="hh n">17건</td>
+      </tr>
+<tr class="static-det" data-rg="bundang-imae">
+      <td colspan="8">
+        <details class="det-acc">
+          <summary>최저 매물 · 실거래 상세 보기 (이매청구 32평)</summary>
+          <div class="panel" style="display:block; padding:12px 14px 16px;">
+            <div class="warn">106㎡(32평)형은 네이버 목록이 20건 단위로 표시돼 매물 수·평균은 확인된 목록(17건) 기준입니다.</div>
+            <div class="grid2" style="margin-top:10px">
+              <div class="box">
+                <h4><span class="bar"></span>최저가 매물 TOP 3</h4>
+                <div class="deal">
+              <div class="rank ">1</div>
+              <div class="body">
+                <div class="t1"><span class="p">20억 3,000</span> <span class="loc">608동 · 10/14층 · 남향</span></div>
+                <div class="feat">방세개·화장실두개·고층</div>
+                <div class="meta"><span>중개사12곳</span><span>확인매물 26.12.03.</span></div>
+              </div>
+            </div><div class="deal">
+              <div class="rank g">2</div>
+              <div class="body">
+                <div class="t1"><span class="p">20억 5,000</span> <span class="loc">608동 · 5/14층 · 남향</span></div>
+                <div class="feat">올수리·방세개·화장실두개</div>
+                <div class="meta"><span>중개사9곳</span><span>확인매물 26.12.03.</span></div>
+              </div>
+            </div><div class="deal">
+              <div class="rank g">3</div>
+              <div class="body">
+                <div class="t1"><span class="p">20억 5,000</span> <span class="loc">608동 · 5/14층 · 남향</span></div>
+                <div class="feat">수리깨끗·정상·초중고인접·주차편리·이매역 GTX</div>
+                <div class="meta"><span>금탑공인중개사무소</span><span>확인매물 26.12.01.</span></div>
+              </div>
+            </div>
+              </div>
+              <div class="box">
+                <h4><span class="bar"></span>실거래 · 시세</h4>
+                <div class="rrow"><span class="k">최근 실거래</span><span class="v">21억 8,000 (2026.09.01, 8층)</span></div>
+                <div class="rrow"><span class="k">최근 3건</span><span class="v">2026.09.01 · 21억 8,000 · 8층</span></div><div class="rrow"><span class="k">&nbsp;</span><span class="v">2026.07.14 · 22억 1,000 · 14층</span></div><div class="rrow"><span class="k">&nbsp;</span><span class="v">2026.05.15 · 16억 9,000 · 7층</span></div>
+                <div class="rrow"><span class="k">한국부동산원 시세</span><span class="v">19억 7,000~21억 8,000</span></div>
+                <div class="rrow"><span class="k">전세가율</span><span class="v">34~35%</span></div>
+                <div class="rrow"><span class="k">매물 수 / 단지 세대수</span><span class="v">17건 / 710세대</span></div>
+                <div class="rrow"><span class="k">공급 / 전용</span><span class="v">106.0㎡ / 84.0㎡</span></div>
+                <div class="rrow"><span class="k">사용승인일</span><span class="v">1992.08.31 (35년차)</span></div>
+                <div class="actions">
+                  <a class="btn" href="https://new.land.naver.com/complexes/2555" target="_blank" rel="noopener">네이버 부동산 단지 열기 ↗</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </details>
+      </td>
+    </tr>
+<tr class="row" data-rg="bundang-imae" id="row-34">
+      <td class="region">분당<br>이매</td>
+      <td class="age">35년<span class="hh-sub">710세대</span></td>
+      <td class="name">이매청구 <span class="py py-l">33평</span><div class="meta-tags"><span class="stn stn-seongnam">성남역 도보 14분</span><span class="stn stn-ima">이매역 도보 21분</span></div><span class="ty">아파트 · 13개동 · 110 / 84㎡</span></td>
+      <td class="price min"><span class="none">매물 없음</span></td>
+      <td class="price avg">—</td>
+      <td class="deals3"><div class="dline" style="color:#94a3b8">실거래 없음</div></td>
+      <td class="gap na">—</td>
+      <td class="hh n">0건</td>
+      </tr>
+<tr class="static-det" data-rg="bundang-imae">
+      <td colspan="8">
+        <details class="det-acc">
+          <summary>최저 매물 · 실거래 상세 보기 (이매청구 33평)</summary>
+          <div class="panel" style="display:block; padding:12px 14px 16px;">
+            
+            <div class="grid2" style="margin-top:0">
+              <div class="box">
+                <h4><span class="bar"></span>최저가 매물 TOP 3</h4>
+                <div class="feat" style="padding:6px 0">현재 등록된 매매 매물이 없습니다.</div>
+              </div>
+              <div class="box">
+                <h4><span class="bar"></span>실거래 · 시세</h4>
+                <div class="rrow"><span class="k">최근 실거래</span><span class="v">실거래 없음(네이버 미표시)</span></div>
+                
+                <div class="rrow"><span class="k">한국부동산원 시세</span><span class="v">—</span></div>
+                <div class="rrow"><span class="k">전세가율</span><span class="v">—</span></div>
+                <div class="rrow"><span class="k">매물 수 / 단지 세대수</span><span class="v">0건 / 710세대</span></div>
+                <div class="rrow"><span class="k">공급 / 전용</span><span class="v">110.0㎡ / 84.0㎡</span></div>
+                <div class="rrow"><span class="k">사용승인일</span><span class="v">1992.08.31 (35년차)</span></div>
+                <div class="actions">
+                  <a class="btn" href="https://new.land.naver.com/complexes/2555" target="_blank" rel="noopener">네이버 부동산 단지 열기 ↗</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </details>
+      </td>
+    </tr>
+<tr class="row" data-rg="bundang-imae" id="row-35">
+      <td class="region">분당<br>이매</td>
+      <td class="age">35년<span class="hh-sub">710세대</span></td>
+      <td class="name">이매청구 <span class="py py-l">37평</span><div class="meta-tags"><span class="stn stn-seongnam">성남역 도보 14분</span><span class="stn stn-ima">이매역 도보 21분</span></div><span class="ty">아파트 · 13개동 · 121 / 101㎡</span></td>
+      <td class="price min">23억 <span class="flr warn-flr">12/17층</span></td>
+      <td class="price avg">23억 3,300</td>
+      <td class="deals3"><div class="dline"><b>22억 7,000</b> <span class="dmeta">26.07.31·4층</span></div><div class="dline"><b>19억 3,000</b> <span class="dmeta">25.09.23·10층</span></div><div class="dline"><b>16억 5,000</b> <span class="dmeta">24.06.04·10층</span></div></td>
+      <td class="gap up">+1.3%</td>
+      <td class="hh n">3건</td>
+      </tr>
+<tr class="static-det" data-rg="bundang-imae">
+      <td colspan="8">
+        <details class="det-acc">
+          <summary>최저 매물 · 실거래 상세 보기 (이매청구 37평)</summary>
+          <div class="panel" style="display:block; padding:12px 14px 16px;">
+            
+            <div class="grid2" style="margin-top:0">
+              <div class="box">
+                <h4><span class="bar"></span>최저가 매물 TOP 3</h4>
+                <div class="deal">
+              <div class="rank ">1</div>
+              <div class="body">
+                <div class="t1"><span class="p">23억</span> <span class="loc">606동 · 12/17층 · 남서향</span></div>
+                <div class="feat">올수리·방네개이상·화장실두개</div>
+                <div class="meta"><span>중개사2곳</span><span>확인매물 26.11.30.</span></div>
+              </div>
+            </div><div class="deal">
+              <div class="rank g">2</div>
+              <div class="body">
+                <div class="t1"><span class="p">23억</span> <span class="loc">606동 · 12/17층 · 남서향</span></div>
+                <div class="feat">올수리·방네개이상·화장실두개</div>
+                <div class="meta"><span>중개사2곳</span><span>확인매물 26.11.23.</span></div>
+              </div>
+            </div><div class="deal">
+              <div class="rank g">3</div>
+              <div class="body">
+                <div class="t1"><span class="p">24억</span> <span class="loc">606동 · 9/17층 · 남서향</span></div>
+                <div class="feat">최고급특인테리어·시스템에어컨5대·정상입주·이매역세권</div>
+                <div class="meta"><span>금탑공인중개사무소</span><span>확인매물 26.11.30.</span></div>
+              </div>
+            </div>
+              </div>
+              <div class="box">
+                <h4><span class="bar"></span>실거래 · 시세</h4>
+                <div class="rrow"><span class="k">최근 실거래</span><span class="v">22억 7,000 (2026.07.31, 4층)</span></div>
+                <div class="rrow"><span class="k">최근 3건</span><span class="v">2026.07.31 · 22억 7,000 · 4층</span></div><div class="rrow"><span class="k">&nbsp;</span><span class="v">2025.09.23 · 19억 3,000 · 10층</span></div><div class="rrow"><span class="k">&nbsp;</span><span class="v">2024.06.04 · 16억 5,000 · 10층</span></div>
+                <div class="rrow"><span class="k">한국부동산원 시세</span><span class="v">20억~22억</span></div>
+                <div class="rrow"><span class="k">전세가율</span><span class="v">39~40%</span></div>
+                <div class="rrow"><span class="k">매물 수 / 단지 세대수</span><span class="v">3건 / 710세대</span></div>
+                <div class="rrow"><span class="k">공급 / 전용</span><span class="v">121.0㎡ / 101.0㎡</span></div>
+                <div class="rrow"><span class="k">사용승인일</span><span class="v">1992.08.31 (35년차)</span></div>
+                <div class="actions">
+                  <a class="btn" href="https://new.land.naver.com/complexes/2555" target="_blank" rel="noopener">네이버 부동산 단지 열기 ↗</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </details>
+      </td>
+    </tr>
+<tr class="row" data-rg="bundang-imae" id="row-36">
+      <td class="region">분당<br>이매</td>
+      <td class="age">34년<span class="hh-sub">828세대</span></td>
+      <td class="name">이매진흥 <span class="py py-s">23평</span><div class="meta-tags"><span class="stn stn-seongnam">성남역 도보 12분</span><span class="stn stn-ima">이매역 도보 16분</span></div><span class="ty">아파트 · 13개동 · 75.16 / 59.6㎡</span></td>
+      <td class="price min">16억 2,000 <span class="flr warn-flr">4/15층</span></td>
+      <td class="price avg">17억 5,100</td>
+      <td class="deals3"><div class="dline"><b>16억 5,000</b> <span class="dmeta">26.11.02·5층</span></div><div class="dline"><b>16억 4,000</b> <span class="dmeta">26.07.15·10층</span></div><div class="dline"><b>15억 5,000</b> <span class="dmeta">26.06.20·15층</span></div></td>
+      <td class="gap down">-1.8%</td>
+      <td class="hh n">10건</td>
+      </tr>
+<tr class="static-det" data-rg="bundang-imae">
+      <td colspan="8">
+        <details class="det-acc">
+          <summary>최저 매물 · 실거래 상세 보기 (이매진흥 23평)</summary>
+          <div class="panel" style="display:block; padding:12px 14px 16px;">
+            
+            <div class="grid2" style="margin-top:0">
+              <div class="box">
+                <h4><span class="bar"></span>최저가 매물 TOP 3</h4>
+                <div class="deal">
+              <div class="rank ">1</div>
+              <div class="body">
+                <div class="t1"><span class="p">16억 2,000</span> <span class="loc">812동 · 4/15층 · 남향</span></div>
+                <div class="feat">23.초급매.정남향로얄.세안고.트리플초역세권</div>
+                <div class="meta"><span>진흥공인중개사사무소</span><span>확인매물 26.12.03.</span></div>
+              </div>
+            </div><div class="deal">
+              <div class="rank g">2</div>
+              <div class="body">
+                <div class="t1"><span class="p">16억 2,000~17억</span> <span class="loc">812동 · 4/15층 · 남향</span></div>
+                <div class="feat">25년이상 방세개 화장실한개 주차가능</div>
+                <div class="meta"><span>중개사9곳</span><span>확인매물 26.12.03.</span></div>
+              </div>
+            </div><div class="deal">
+              <div class="rank g">3</div>
+              <div class="body">
+                <div class="t1"><span class="p">17억</span> <span class="loc">812동 · 4/15층 · 남향</span></div>
+                <div class="feat">급매 입주or세안고 초역세권 단지내초등</div>
+                <div class="meta"><span>도우미공인중개사사무소</span><span>확인매물 26.11.30.</span></div>
+              </div>
+            </div>
+              </div>
+              <div class="box">
+                <h4><span class="bar"></span>실거래 · 시세</h4>
+                <div class="rrow"><span class="k">최근 실거래</span><span class="v">16억 5,000 (2026.11.02, 5층)</span></div>
+                <div class="rrow"><span class="k">최근 3건</span><span class="v">2026.11.02 · 16억 5,000 · 5층</span></div><div class="rrow"><span class="k">&nbsp;</span><span class="v">2026.07.15 · 16억 4,000 · 10층</span></div><div class="rrow"><span class="k">&nbsp;</span><span class="v">2026.06.20 · 15억 5,000 · 15층</span></div>
+                <div class="rrow"><span class="k">한국부동산원 시세</span><span class="v">14억 7,000~16억 4,000</span></div>
+                <div class="rrow"><span class="k">전세가율</span><span class="v">37~38%</span></div>
+                <div class="rrow"><span class="k">매물 수 / 단지 세대수</span><span class="v">10건 / 828세대</span></div>
+                <div class="rrow"><span class="k">공급 / 전용</span><span class="v">75.16㎡ / 59.6㎡</span></div>
+                <div class="rrow"><span class="k">사용승인일</span><span class="v">1993.04.06 (34년차)</span></div>
+                <div class="actions">
+                  <a class="btn" href="https://new.land.naver.com/complexes/2537" target="_blank" rel="noopener">네이버 부동산 단지 열기 ↗</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </details>
+      </td>
+    </tr>
+<tr class="row" data-rg="bundang-imae" id="row-37">
+      <td class="region">분당<br>이매</td>
+      <td class="age">34년<span class="hh-sub">828세대</span></td>
+      <td class="name">이매진흥 <span class="py py-l">31평</span><div class="meta-tags"><span class="stn stn-seongnam">성남역 도보 12분</span><span class="stn stn-ima">이매역 도보 16분</span></div><span class="ty">아파트 · 13개동 · 102 / 84㎡</span></td>
+      <td class="price min">19억 2,000 <span class="flr warn-flr">10/13층</span></td>
+      <td class="price avg">20억 2,600</td>
+      <td class="deals3"><div class="dline"><b>19억 4,000</b> <span class="dmeta">26.11.06·11층</span></div><div class="dline"><b>19억</b> <span class="dmeta">26.06.19·17층</span></div><div class="dline"><b>20억 1,500</b> <span class="dmeta">26.06.10·15층</span></div></td>
+      <td class="gap down">-1.0%</td>
+      <td class="hh n">17건</td>
+      </tr>
+<tr class="static-det" data-rg="bundang-imae">
+      <td colspan="8">
+        <details class="det-acc">
+          <summary>최저 매물 · 실거래 상세 보기 (이매진흥 31평)</summary>
+          <div class="panel" style="display:block; padding:12px 14px 16px;">
+            
+            <div class="grid2" style="margin-top:0">
+              <div class="box">
+                <h4><span class="bar"></span>최저가 매물 TOP 3</h4>
+                <div class="deal">
+              <div class="rank ">1</div>
+              <div class="body">
+                <div class="t1"><span class="p">19억 2,000</span> <span class="loc">808동 · 10/13층 · 동향</span></div>
+                <div class="feat">올수리·급매·정상입주·이매역·GTX인접</div>
+                <div class="meta"><span>중개사12곳</span><span>확인매물 26.12.03.</span></div>
+              </div>
+            </div><div class="deal">
+              <div class="rank g">2</div>
+              <div class="body">
+                <div class="t1"><span class="p">19억 2,000</span> <span class="loc">808동 · 10/13층 · 동향</span></div>
+                <div class="feat">전체샷시포함올수리·정상입주</div>
+                <div class="meta"><span>명성공인중개사사무소</span><span>확인매물 26.11.13.</span></div>
+              </div>
+            </div><div class="deal">
+              <div class="rank g">3</div>
+              <div class="body">
+                <div class="t1"><span class="p">20억</span> <span class="loc">814동 · 14/15층 · 남향</span></div>
+                <div class="feat">올수리 방세개 화장실두개</div>
+                <div class="meta"><span>중개사5곳</span><span>확인매물 26.11.26.</span></div>
+              </div>
+            </div>
+              </div>
+              <div class="box">
+                <h4><span class="bar"></span>실거래 · 시세</h4>
+                <div class="rrow"><span class="k">최근 실거래</span><span class="v">19억 4,000 (2026.11.06, 11층)</span></div>
+                <div class="rrow"><span class="k">최근 3건</span><span class="v">2026.11.06 · 19억 4,000 · 11층</span></div><div class="rrow"><span class="k">&nbsp;</span><span class="v">2026.06.19 · 19억 · 17층</span></div><div class="rrow"><span class="k">&nbsp;</span><span class="v">2026.06.10 · 20억 1,500 · 15층</span></div>
+                <div class="rrow"><span class="k">한국부동산원 시세</span><span class="v">18억 3,000~20억</span></div>
+                <div class="rrow"><span class="k">전세가율</span><span class="v">38~39%</span></div>
+                <div class="rrow"><span class="k">매물 수 / 단지 세대수</span><span class="v">17건 / 828세대</span></div>
+                <div class="rrow"><span class="k">공급 / 전용</span><span class="v">102.0㎡ / 84.0㎡</span></div>
+                <div class="rrow"><span class="k">사용승인일</span><span class="v">1993.04.06 (34년차)</span></div>
+                <div class="actions">
+                  <a class="btn" href="https://new.land.naver.com/complexes/2537" target="_blank" rel="noopener">네이버 부동산 단지 열기 ↗</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </details>
+      </td>
+    </tr>
+<tr class="row" data-rg="bundang-imae" id="row-38">
+      <td class="region">분당<br>이매</td>
+      <td class="age">34년<span class="hh-sub">828세대</span></td>
+      <td class="name">이매진흥 <span class="py py-l">37평</span><div class="meta-tags"><span class="stn stn-seongnam">성남역 도보 12분</span><span class="stn stn-ima">이매역 도보 16분</span></div><span class="ty">아파트 · 13개동 · 122 / 101㎡</span></td>
+      <td class="price min">22억 8,000 <span class="flr">18/20층</span></td>
+      <td class="price avg">22억 8,500</td>
+      <td class="deals3"><div class="dline"><b>21억 4,000</b> <span class="dmeta">26.02.27·4층</span></div><div class="dline"><b>18억 3,000</b> <span class="dmeta">25.09.17·15층</span></div><div class="dline"><b>16억 5,000</b> <span class="dmeta">25.06.26·20층</span></div></td>
+      <td class="gap up">+6.5%</td>
+      <td class="hh n">2건</td>
+      </tr>
+<tr class="static-det" data-rg="bundang-imae">
+      <td colspan="8">
+        <details class="det-acc">
+          <summary>최저 매물 · 실거래 상세 보기 (이매진흥 37평)</summary>
+          <div class="panel" style="display:block; padding:12px 14px 16px;">
+            
+            <div class="grid2" style="margin-top:0">
+              <div class="box">
+                <h4><span class="bar"></span>최저가 매물 TOP 3</h4>
+                <div class="deal">
+              <div class="rank ">1</div>
+              <div class="body">
+                <div class="t1"><span class="p">22억 8,000~22억 9,000</span> <span class="loc">807동 · 18/20층 · 남향</span></div>
+                <div class="feat">올수리 방네개이상 화장실두개</div>
+                <div class="meta"><span>중개사5곳</span><span>확인매물 26.12.03.</span></div>
+              </div>
+            </div><div class="deal">
+              <div class="rank g">2</div>
+              <div class="body">
+                <div class="t1"><span class="p">22억 9,000</span> <span class="loc">807동 · 18/20층 · 남향</span></div>
+                <div class="feat">올수리·남향·이매초중·전망굿·정상입주</div>
+                <div class="meta"><span>홈피아공인중개사 사무소</span><span>확인매물 26.11.10.</span></div>
+              </div>
+            </div>
+              </div>
+              <div class="box">
+                <h4><span class="bar"></span>실거래 · 시세</h4>
+                <div class="rrow"><span class="k">최근 실거래</span><span class="v">21억 4,000 (2026.02.27, 4층)</span></div>
+                <div class="rrow"><span class="k">최근 3건</span><span class="v">2026.02.27 · 21억 4,000 · 4층</span></div><div class="rrow"><span class="k">&nbsp;</span><span class="v">2025.09.17 · 18억 3,000 · 15층</span></div><div class="rrow"><span class="k">&nbsp;</span><span class="v">2025.06.26 · 16억 5,000 · 20층</span></div>
+                <div class="rrow"><span class="k">한국부동산원 시세</span><span class="v">19억 5,000~21억 4,000</span></div>
+                <div class="rrow"><span class="k">전세가율</span><span class="v">41~42%</span></div>
+                <div class="rrow"><span class="k">매물 수 / 단지 세대수</span><span class="v">2건 / 828세대</span></div>
+                <div class="rrow"><span class="k">공급 / 전용</span><span class="v">122.0㎡ / 101.0㎡</span></div>
+                <div class="rrow"><span class="k">사용승인일</span><span class="v">1993.04.06 (34년차)</span></div>
+                <div class="actions">
+                  <a class="btn" href="https://new.land.naver.com/complexes/2537" target="_blank" rel="noopener">네이버 부동산 단지 열기 ↗</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </details>
+      </td>
+    </tr>
+<tr class="row" data-rg="bundang-imae" id="row-39">
+      <td class="region">분당<br>이매</td>
+      <td class="age">35년<span class="hh-sub">706세대</span></td>
+      <td class="name">아름1단지건영 <span class="py py-l">37평</span><div class="meta-tags"><span class="stn stn-seongnam">성남역 도보 7분</span><span class="stn stn-ima">이매역 도보 24분</span></div><span class="ty">아파트 · 12개동 · 124.5 / 101.0㎡</span></td>
+      <td class="price min">17억 9,000 <span class="flr warn-flr">1/17층</span></td>
+      <td class="price avg">18억 3,400</td>
+      <td class="deals3"><div class="dline"><b>18억 3,000</b> <span class="dmeta">26.06.04·11층</span></div><div class="dline"><b>16억 5,000</b> <span class="dmeta">26.05.13·2층</span></div><div class="dline"><b>18억 5,000</b> <span class="dmeta">26.04.01·8층</span></div></td>
+      <td class="gap down">-2.2%</td>
+      <td class="hh n">10건</td>
+      </tr>
+<tr class="static-det" data-rg="bundang-imae">
+      <td colspan="8">
+        <details class="det-acc">
+          <summary>최저 매물 · 실거래 상세 보기 (아름1단지건영 37평)</summary>
+          <div class="panel" style="display:block; padding:12px 14px 16px;">
+            <div class="warn">아름1단지건영은 124.5㎡(37평) 한 타입만 20~30평대에 해당해 이 평형만 담았습니다(나머지 161~227㎡).</div>
+            <div class="grid2" style="margin-top:10px">
+              <div class="box">
+                <h4><span class="bar"></span>최저가 매물 TOP 3</h4>
+                <div class="deal">
+              <div class="rank ">1</div>
+              <div class="body">
+                <div class="t1"><span class="p">17억 9,000</span> <span class="loc">103동 · 1/17층 · 동향</span></div>
+                <div class="feat">급매·올수리·1층·방네개이상(집주인)</div>
+                <div class="meta"><span>중개사6곳</span><span>확인매물 26.12.02.</span></div>
+              </div>
+            </div><div class="deal">
+              <div class="rank g">2</div>
+              <div class="body">
+                <div class="t1"><span class="p">17억 9,000</span> <span class="loc">103동 · 1/17층 · 동향</span></div>
+                <div class="feat">특급매·샷시포함완전특올수리·입주일협의·이매중·매송초 학군</div>
+                <div class="meta"><span>모아공인중개사사무소</span><span>확인매물 26.12.01.</span></div>
+              </div>
+            </div><div class="deal">
+              <div class="rank g">3</div>
+              <div class="body">
+                <div class="t1"><span class="p">18억 5,000</span> <span class="loc">106동 · 8/15층 · 남향</span></div>
+                <div class="feat">방네개이상·화장실두개·중층</div>
+                <div class="meta"><span>중개사7곳</span><span>확인매물 26.11.27.</span></div>
+              </div>
+            </div>
+              </div>
+              <div class="box">
+                <h4><span class="bar"></span>실거래 · 시세</h4>
+                <div class="rrow"><span class="k">최근 실거래</span><span class="v">18억 3,000 (2026.06.04, 11층)</span></div>
+                <div class="rrow"><span class="k">최근 3건</span><span class="v">2026.06.04 · 18억 3,000 · 11층</span></div><div class="rrow"><span class="k">&nbsp;</span><span class="v">2026.05.13 · 16억 5,000 · 2층</span></div><div class="rrow"><span class="k">&nbsp;</span><span class="v">2026.04.01 · 18억 5,000 · 8층</span></div>
+                <div class="rrow"><span class="k">한국부동산원 시세</span><span class="v">16억 8,000~18억 3,000</span></div>
+                <div class="rrow"><span class="k">전세가율</span><span class="v">41~43%</span></div>
+                <div class="rrow"><span class="k">매물 수 / 단지 세대수</span><span class="v">10건 / 706세대</span></div>
+                <div class="rrow"><span class="k">공급 / 전용</span><span class="v">124.5㎡ / 101.0㎡</span></div>
+                <div class="rrow"><span class="k">사용승인일</span><span class="v">1992.12.04 (35년차)</span></div>
+                <div class="actions">
+                  <a class="btn" href="https://new.land.naver.com/complexes/3887" target="_blank" rel="noopener">네이버 부동산 단지 열기 ↗</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </details>
+      </td>
+    </tr>
+<tr class="row" data-rg="bundang-imae" id="row-40">
+      <td class="region">분당<br>이매</td>
+      <td class="age">34년<span class="hh-sub">876세대</span></td>
+      <td class="name">아름5단지풍림 <span class="py py-s">23평</span><div class="meta-tags"><span class="stn stn-seongnam">성남역 도보 6분</span><span class="stn stn-ima">이매역 도보 25분</span></div><span class="ty">아파트 · 16개동 · 76.62 / 59.0㎡</span></td>
+      <td class="price min">18억 7,000 <span class="flr warn-flr">중/10층</span></td>
+      <td class="price avg">18억 7,000</td>
+      <td class="deals3"><div class="dline"><b>17억 4,000</b> <span class="dmeta">26.11.21·5층</span></div><div class="dline"><b>17억 9,000</b> <span class="dmeta">26.11.04·7층</span></div><div class="dline"><b>18억 2,000</b> <span class="dmeta">26.11.02·6층</span></div></td>
+      <td class="gap up">+7.5%</td>
+      <td class="hh n">1건</td>
+      </tr>
+<tr class="static-det" data-rg="bundang-imae">
+      <td colspan="8">
+        <details class="det-acc">
+          <summary>최저 매물 · 실거래 상세 보기 (아름5단지풍림 23평)</summary>
+          <div class="panel" style="display:block; padding:12px 14px 16px;">
+            
+            <div class="grid2" style="margin-top:0">
+              <div class="box">
+                <h4><span class="bar"></span>최저가 매물 TOP 3</h4>
+                <div class="deal">
+              <div class="rank ">1</div>
+              <div class="body">
+                <div class="t1"><span class="p">18억 7,000~18억 9,000</span> <span class="loc">504동 · 중/10층 · 동향</span></div>
+                <div class="feat">25년이상 방세개 화장실한개 중층(집주인)</div>
+                <div class="meta"><span>중개사6곳</span><span>확인매물 26.12.03.</span></div>
+              </div>
+            </div>
+              </div>
+              <div class="box">
+                <h4><span class="bar"></span>실거래 · 시세</h4>
+                <div class="rrow"><span class="k">최근 실거래</span><span class="v">17억 4,000 (2026.11.21, 5층)</span></div>
+                <div class="rrow"><span class="k">최근 3건</span><span class="v">2026.11.21 · 17억 4,000 · 5층</span></div><div class="rrow"><span class="k">&nbsp;</span><span class="v">2026.11.04 · 17억 9,000 · 7층</span></div><div class="rrow"><span class="k">&nbsp;</span><span class="v">2026.11.02 · 18억 2,000 · 6층</span></div>
+                <div class="rrow"><span class="k">한국부동산원 시세</span><span class="v">14억 5,000~16억</span></div>
+                <div class="rrow"><span class="k">전세가율</span><span class="v">36~37%</span></div>
+                <div class="rrow"><span class="k">매물 수 / 단지 세대수</span><span class="v">1건 / 876세대</span></div>
+                <div class="rrow"><span class="k">공급 / 전용</span><span class="v">76.62㎡ / 59.0㎡</span></div>
+                <div class="rrow"><span class="k">사용승인일</span><span class="v">1993.08.17 (34년차)</span></div>
+                <div class="actions">
+                  <a class="btn" href="https://new.land.naver.com/complexes/1525" target="_blank" rel="noopener">네이버 부동산 단지 열기 ↗</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </details>
+      </td>
+    </tr>
+<tr class="row" data-rg="bundang-imae" id="row-41">
+      <td class="region">분당<br>이매</td>
+      <td class="age">34년<span class="hh-sub">876세대</span></td>
+      <td class="name">아름5단지풍림 <span class="py py-m">29평</span><div class="meta-tags"><span class="stn stn-seongnam">성남역 도보 6분</span><span class="stn stn-ima">이매역 도보 25분</span></div><span class="ty">아파트 · 16개동 · 95 / 75㎡</span></td>
+      <td class="price min">19억 6,000 <span class="flr">22/22층</span></td>
+      <td class="price avg">20억 3,400</td>
+      <td class="deals3"><div class="dline"><b>19억 5,000</b> <span class="dmeta">26.11.01·15층</span></div><div class="dline"><b>21억</b> <span class="dmeta">26.10.16·14층</span></div><div class="dline"><b>19억 7,000</b> <span class="dmeta">26.10.13·10층</span></div></td>
+      <td class="gap up">+0.5%</td>
+      <td class="hh n">20건</td>
+      </tr>
+<tr class="static-det" data-rg="bundang-imae">
+      <td colspan="8">
+        <details class="det-acc">
+          <summary>최저 매물 · 실거래 상세 보기 (아름5단지풍림 29평)</summary>
+          <div class="panel" style="display:block; padding:12px 14px 16px;">
+            
+            <div class="grid2" style="margin-top:0">
+              <div class="box">
+                <h4><span class="bar"></span>최저가 매물 TOP 3</h4>
+                <div class="deal">
+              <div class="rank ">1</div>
+              <div class="body">
+                <div class="t1"><span class="p">19억 6,000</span> <span class="loc">502동 · 22/22층 · 남향</span></div>
+                <div class="feat">탑층·올수리·방세개</div>
+                <div class="meta"><span>중개사5곳</span><span>확인매물 26.12.01.</span></div>
+              </div>
+            </div><div class="deal">
+              <div class="rank g">2</div>
+              <div class="body">
+                <div class="t1"><span class="p">20억</span> <span class="loc">508동 · 11/22층 · 남향</span></div>
+                <div class="feat">급매·입주·샷시포함확장특올수리·GTX역세권</div>
+                <div class="meta"><span>희망공인중개사사무소</span><span>확인매물 26.12.03.</span></div>
+              </div>
+            </div><div class="deal">
+              <div class="rank g">3</div>
+              <div class="body">
+                <div class="t1"><span class="p">20억</span> <span class="loc">508동 · 11/22층 · 남향</span></div>
+                <div class="feat">올수리·방세개·화장실한개</div>
+                <div class="meta"><span>중개사5곳</span><span>확인매물 26.12.01.</span></div>
+              </div>
+            </div>
+              </div>
+              <div class="box">
+                <h4><span class="bar"></span>실거래 · 시세</h4>
+                <div class="rrow"><span class="k">최근 실거래</span><span class="v">19억 5,000 (2026.11.01, 15층)</span></div>
+                <div class="rrow"><span class="k">최근 3건</span><span class="v">2026.11.01 · 19억 5,000 · 15층</span></div><div class="rrow"><span class="k">&nbsp;</span><span class="v">2026.10.16 · 21억 · 14층</span></div><div class="rrow"><span class="k">&nbsp;</span><span class="v">2026.10.13 · 19억 7,000 · 10층</span></div>
+                <div class="rrow"><span class="k">한국부동산원 시세</span><span class="v">18억 1,000~20억 3,000</span></div>
+                <div class="rrow"><span class="k">전세가율</span><span class="v">34~35%</span></div>
+                <div class="rrow"><span class="k">매물 수 / 단지 세대수</span><span class="v">20건 / 876세대</span></div>
+                <div class="rrow"><span class="k">공급 / 전용</span><span class="v">95.0㎡ / 75.0㎡</span></div>
+                <div class="rrow"><span class="k">사용승인일</span><span class="v">1993.08.17 (34년차)</span></div>
+                <div class="actions">
+                  <a class="btn" href="https://new.land.naver.com/complexes/1525" target="_blank" rel="noopener">네이버 부동산 단지 열기 ↗</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </details>
+      </td>
+    </tr>
+<tr class="row" data-rg="bundang-imae" id="row-42">
+      <td class="region">분당<br>이매</td>
+      <td class="age">34년<span class="hh-sub">876세대</span></td>
+      <td class="name">아름5단지풍림 <span class="py py-l">37평</span><div class="meta-tags"><span class="stn stn-seongnam">성남역 도보 6분</span><span class="stn stn-ima">이매역 도보 25분</span></div><span class="ty">아파트 · 16개동 · 123 / 101㎡</span></td>
+      <td class="price min">23억 5,000 <span class="flr warn-flr">10/15층</span></td>
+      <td class="price avg">24억 1,000</td>
+      <td class="deals3"><div class="dline"><b>23억 2,000</b> <span class="dmeta">26.11.05·6층</span></div><div class="dline"><b>17억 8,000</b> <span class="dmeta">25.08.25·8층</span></div><div class="dline"><b>17억 6,000</b> <span class="dmeta">25.07.05·15층</span></div></td>
+      <td class="gap up">+1.3%</td>
+      <td class="hh n">7건</td>
+      </tr>
+<tr class="static-det" data-rg="bundang-imae">
+      <td colspan="8">
+        <details class="det-acc">
+          <summary>최저 매물 · 실거래 상세 보기 (아름5단지풍림 37평)</summary>
+          <div class="panel" style="display:block; padding:12px 14px 16px;">
+            
+            <div class="grid2" style="margin-top:0">
+              <div class="box">
+                <h4><span class="bar"></span>최저가 매물 TOP 3</h4>
+                <div class="deal">
+              <div class="rank ">1</div>
+              <div class="body">
+                <div class="t1"><span class="p">23억 5,000</span> <span class="loc">511동 · 10/15층 · 남향</span></div>
+                <div class="feat">올수리·방네개이상·화장실두개</div>
+                <div class="meta"><span>중개사5곳</span><span>확인매물 26.12.03.</span></div>
+              </div>
+            </div><div class="deal">
+              <div class="rank g">2</div>
+              <div class="body">
+                <div class="t1"><span class="p">23억 5,000</span> <span class="loc">511동 · 10/15층 · 남향</span></div>
+                <div class="feat">올수리 깨끗 전망 좋은 GTX역세권 매송중단지</div>
+                <div class="meta"><span>굿모닝파크공인중개사사무소</span><span>확인매물 26.11.16.</span></div>
+              </div>
+            </div><div class="deal">
+              <div class="rank g">3</div>
+              <div class="body">
+                <div class="t1"><span class="p">23억 5,000</span> <span class="loc">511동 · 10/15층 · 남향</span></div>
+                <div class="feat">조정가능·GTX초역세권·공원뷰·정상입주</div>
+                <div class="meta"><span>소망공인중개사사무소</span><span>확인매물 26.11.10.</span></div>
+              </div>
+            </div>
+              </div>
+              <div class="box">
+                <h4><span class="bar"></span>실거래 · 시세</h4>
+                <div class="rrow"><span class="k">최근 실거래</span><span class="v">23억 2,000 (2026.11.05, 6층)</span></div>
+                <div class="rrow"><span class="k">최근 3건</span><span class="v">2026.11.05 · 23억 2,000 · 6층</span></div><div class="rrow"><span class="k">&nbsp;</span><span class="v">2025.08.25 · 17억 8,000 · 8층</span></div><div class="rrow"><span class="k">&nbsp;</span><span class="v">2025.07.05 · 17억 6,000 · 15층</span></div>
+                <div class="rrow"><span class="k">한국부동산원 시세</span><span class="v">20억 7,500~22억 5,000 (KB, 일반 21억 7,500)</span></div>
+                <div class="rrow"><span class="k">전세가율</span><span class="v">37~38%</span></div>
+                <div class="rrow"><span class="k">매물 수 / 단지 세대수</span><span class="v">7건 / 876세대</span></div>
+                <div class="rrow"><span class="k">공급 / 전용</span><span class="v">123.0㎡ / 101.0㎡</span></div>
+                <div class="rrow"><span class="k">사용승인일</span><span class="v">1993.08.17 (34년차)</span></div>
+                <div class="actions">
+                  <a class="btn" href="https://new.land.naver.com/complexes/1525" target="_blank" rel="noopener">네이버 부동산 단지 열기 ↗</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </details>
+      </td>
+    </tr>
+<tr class="row" data-rg="bundang-seongnam" id="row-43">
+      <td class="region">분당<br>삼평</td>
+      <td class="age">18년<span class="hh-sub">850세대</span></td>
+      <td class="name">봇들9단지금호어울림 <span class="py py-l">38평</span><div class="meta-tags"><span class="stn stn-seongnam">성남역 도보 7분</span></div><span class="ty">아파트 · 14개동 · 127.1 / 101.0㎡</span></td>
+      <td class="price min">29억 5,000 <span class="flr">15/25층</span></td>
+      <td class="price avg">30억 8,600</td>
+      <td class="deals3"><div class="dline"><b>28억 3,000</b> <span class="dmeta">26.06.19·20층</span></div><div class="dline"><b>28억</b> <span class="dmeta">26.01.09·12층</span></div><div class="dline"><b>25억 4,000</b> <span class="dmeta">25.10.01·4층</span></div></td>
+      <td class="gap up">+4.2%</td>
+      <td class="hh n">7건</td>
+      </tr>
+<tr class="static-det" data-rg="bundang-seongnam">
+      <td colspan="8">
+        <details class="det-acc">
+          <summary>최저 매물 · 실거래 상세 보기 (봇들9단지금호어울림 38평)</summary>
+          <div class="panel" style="display:block; padding:12px 14px 16px;">
+            
+            <div class="grid2" style="margin-top:0">
+              <div class="box">
+                <h4><span class="bar"></span>최저가 매물 TOP 3</h4>
+                <div class="deal">
+              <div class="rank ">1</div>
+              <div class="body">
+                <div class="t1"><span class="p">29억 5,000</span> <span class="loc">910동 · 15/25층 · 남서향</span></div>
+                <div class="feat">풀인테리어 확장·시스템에어컨·탁트인 운중천뷰·27.3.26 협의가능</div>
+                <div class="meta"><span>엘리트공인중개사사무소</span><span>확인매물 26.12.03.</span></div>
+              </div>
+            </div><div class="deal">
+              <div class="rank g">2</div>
+              <div class="body">
+                <div class="t1"><span class="p">29억 5,000</span> <span class="loc">911동 · 중/24층 · 남향</span></div>
+                <div class="feat">방세개·화장실두개·중층</div>
+                <div class="meta"><span>중개사2곳(집주인)</span><span>확인매물 26.12.02.</span></div>
+              </div>
+            </div><div class="deal">
+              <div class="rank g">3</div>
+              <div class="body">
+                <div class="t1"><span class="p">30억 5,000</span> <span class="loc">904동 · 고/20층 · 남향</span></div>
+                <div class="feat">올수리·주인거주중·탁트인전망·성남역 바로옆</div>
+                <div class="meta"><span>삼성(단지내)공인중개사</span><span>확인매물 26.12.03.</span></div>
+              </div>
+            </div>
+              </div>
+              <div class="box">
+                <h4><span class="bar"></span>실거래 · 시세</h4>
+                <div class="rrow"><span class="k">최근 실거래</span><span class="v">28억 3,000 (2026.06.19, 20층)</span></div>
+                <div class="rrow"><span class="k">최근 3건</span><span class="v">2026.06.19 · 28억 3,000 · 20층</span></div><div class="rrow"><span class="k">&nbsp;</span><span class="v">2026.01.09 · 28억 · 12층</span></div><div class="rrow"><span class="k">&nbsp;</span><span class="v">2025.10.01 · 25억 4,000 · 4층</span></div>
+                <div class="rrow"><span class="k">한국부동산원 시세</span><span class="v">26억 7,000~28억 3,000</span></div>
+                <div class="rrow"><span class="k">전세가율</span><span class="v">41~43%</span></div>
+                <div class="rrow"><span class="k">매물 수 / 단지 세대수</span><span class="v">7건 / 850세대</span></div>
+                <div class="rrow"><span class="k">공급 / 전용</span><span class="v">127.1㎡ / 101.0㎡</span></div>
+                <div class="rrow"><span class="k">사용승인일</span><span class="v">2009.07.10 (18년차)</span></div>
+                <div class="actions">
+                  <a class="btn" href="https://new.land.naver.com/complexes/27341" target="_blank" rel="noopener">네이버 부동산 단지 열기 ↗</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </details>
+      </td>
+    </tr>
+<tr class="row" data-rg="bundang-seongnam" id="row-44">
+      <td class="region">분당<br>삼평</td>
+      <td class="age">18년<span class="hh-sub">585세대</span></td>
+      <td class="name">봇들7단지엔파트 <span class="py py-l">32평</span><div class="meta-tags"><span class="stn stn-seongnam">성남역 도보 13분</span></div><span class="ty">아파트 · 11개동 · 107.42 / 84.0㎡</span></td>
+      <td class="price min">27억 8,000 <span class="flr warn-flr">저/14층</span></td>
+      <td class="price avg">28억 4,000</td>
+      <td class="deals3"><div class="dline"><b>28억 5,000</b> <span class="dmeta">26.09.01·11층</span></div><div class="dline"><b>25억 2,000</b> <span class="dmeta">26.06.03·3층</span></div><div class="dline"><b>27억 5,000</b> <span class="dmeta">26.05.13·5층</span></div></td>
+      <td class="gap down">-2.5%</td>
+      <td class="hh n">7건</td>
+      </tr>
+<tr class="static-det" data-rg="bundang-seongnam">
+      <td colspan="8">
+        <details class="det-acc">
+          <summary>최저 매물 · 실거래 상세 보기 (봇들7단지엔파트 32평)</summary>
+          <div class="panel" style="display:block; padding:12px 14px 16px;">
+            <div class="warn">107㎡(32평)형은 107A·107B 두 타입을 합산했습니다.</div>
+            <div class="grid2" style="margin-top:10px">
+              <div class="box">
+                <h4><span class="bar"></span>최저가 매물 TOP 3</h4>
+                <div class="deal">
+              <div class="rank ">1</div>
+              <div class="body">
+                <div class="t1"><span class="p">27억 8,000</span> <span class="loc">711동 · 저/14층 · 남향</span></div>
+                <div class="feat">방세개·화장실두개·세대당1.5대</div>
+                <div class="meta"><span>중개사2곳(집주인)</span><span>확인매물 26.12.01.</span></div>
+              </div>
+            </div><div class="deal">
+              <div class="rank g">2</div>
+              <div class="body">
+                <div class="t1"><span class="p">28억</span> <span class="loc">707동 · 저/12층 · 남향</span></div>
+                <div class="feat">밝고환한집·인테리어됨·판교역 현대백화점 도보5분</div>
+                <div class="meta"><span>참조은공인중개사사무소</span><span>확인매물 26.11.27.</span></div>
+              </div>
+            </div><div class="deal">
+              <div class="rank g">3</div>
+              <div class="body">
+                <div class="t1"><span class="p">28억</span> <span class="loc">711동 · 중/14층 · 남향</span></div>
+                <div class="feat">금토천전망·채광굿·깨끗</div>
+                <div class="meta"><span>동양(7단지)공인중개사사무소</span><span>확인매물 26.12.03.</span></div>
+              </div>
+            </div>
+              </div>
+              <div class="box">
+                <h4><span class="bar"></span>실거래 · 시세</h4>
+                <div class="rrow"><span class="k">최근 실거래</span><span class="v">28억 5,000 (2026.09.01, 11층)</span></div>
+                <div class="rrow"><span class="k">최근 3건</span><span class="v">2026.09.01 · 28억 5,000 · 11층</span></div><div class="rrow"><span class="k">&nbsp;</span><span class="v">2026.06.03 · 25억 2,000 · 3층</span></div><div class="rrow"><span class="k">&nbsp;</span><span class="v">2026.05.13 · 27억 5,000 · 5층</span></div>
+                <div class="rrow"><span class="k">한국부동산원 시세</span><span class="v">25억 5,000~28억</span></div>
+                <div class="rrow"><span class="k">전세가율</span><span class="v">41~42%</span></div>
+                <div class="rrow"><span class="k">매물 수 / 단지 세대수</span><span class="v">7건 / 585세대</span></div>
+                <div class="rrow"><span class="k">공급 / 전용</span><span class="v">107.42㎡ / 84.0㎡</span></div>
+                <div class="rrow"><span class="k">사용승인일</span><span class="v">2009.07.15 (18년차)</span></div>
+                <div class="actions">
+                  <a class="btn" href="https://new.land.naver.com/complexes/27570" target="_blank" rel="noopener">네이버 부동산 단지 열기 ↗</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </details>
+      </td>
+    </tr>
+<tr class="row" data-rg="bundang-seongnam" id="row-45">
+      <td class="region">분당<br>삼평</td>
+      <td class="age">18년<span class="hh-sub">748세대</span></td>
+      <td class="name">봇들4단지 <span class="py py-s">24평</span><div class="meta-tags"><span class="stn stn-seongnam">성남역 도보 20분</span></div><span class="ty">아파트 · 12개동 · 79.34 / 59.84㎡</span></td>
+      <td class="price min">18억 9,000 <span class="flr warn-flr">4/16층</span></td>
+      <td class="price avg">19억 6,100</td>
+      <td class="deals3"><div class="dline"><b>18억 8,000</b> <span class="dmeta">26.07.09·10층</span></div><div class="dline"><b>19억 4,000</b> <span class="dmeta">26.06.29·7층</span></div><div class="dline"><b>16억 7,000</b> <span class="dmeta">26.04.08·1층</span></div></td>
+      <td class="gap up">+0.5%</td>
+      <td class="hh n">9건</td>
+      </tr>
+<tr class="static-det" data-rg="bundang-seongnam">
+      <td colspan="8">
+        <details class="det-acc">
+          <summary>최저 매물 · 실거래 상세 보기 (봇들4단지 24평)</summary>
+          <div class="panel" style="display:block; padding:12px 14px 16px;">
+            
+            <div class="grid2" style="margin-top:0">
+              <div class="box">
+                <h4><span class="bar"></span>최저가 매물 TOP 3</h4>
+                <div class="deal">
+              <div class="rank ">1</div>
+              <div class="body">
+                <div class="t1"><span class="p">18억 9,000</span> <span class="loc">411동 · 4/16층 · 남향</span></div>
+                <div class="feat">급매·방세개·화장실두개</div>
+                <div class="meta"><span>중개사8곳</span><span>확인매물 26.12.03.</span></div>
+              </div>
+            </div><div class="deal">
+              <div class="rank g">2</div>
+              <div class="body">
+                <div class="t1"><span class="p">19억 3,000~20억 5,000</span> <span class="loc">409동 · 4/15층 · 남향</span></div>
+                <div class="feat">방세개·화장실두개·세대당1대</div>
+                <div class="meta"><span>중개사16곳(집주인)</span><span>확인매물 26.12.03.</span></div>
+              </div>
+            </div><div class="deal">
+              <div class="rank g">3</div>
+              <div class="body">
+                <div class="t1"><span class="p">19억 5,000</span> <span class="loc">401동 · 고/17층 · 남향</span></div>
+                <div class="feat">고층·방세개·화장실두개</div>
+                <div class="meta"><span>중개사3곳</span><span>확인매물 26.12.02.</span></div>
+              </div>
+            </div>
+              </div>
+              <div class="box">
+                <h4><span class="bar"></span>실거래 · 시세</h4>
+                <div class="rrow"><span class="k">최근 실거래</span><span class="v">18억 8,000 (2026.07.09, 10층)</span></div>
+                <div class="rrow"><span class="k">최근 3건</span><span class="v">2026.07.09 · 18억 8,000 · 10층</span></div><div class="rrow"><span class="k">&nbsp;</span><span class="v">2026.06.29 · 19억 4,000 · 7층</span></div><div class="rrow"><span class="k">&nbsp;</span><span class="v">2026.04.08 · 16억 7,000 · 1층</span></div>
+                <div class="rrow"><span class="k">한국부동산원 시세</span><span class="v">17억 5,000~19억</span></div>
+                <div class="rrow"><span class="k">전세가율</span><span class="v">37%</span></div>
+                <div class="rrow"><span class="k">매물 수 / 단지 세대수</span><span class="v">9건 / 748세대</span></div>
+                <div class="rrow"><span class="k">공급 / 전용</span><span class="v">79.34㎡ / 59.84㎡</span></div>
+                <div class="rrow"><span class="k">사용승인일</span><span class="v">2009.07.20 (18년차)</span></div>
+                <div class="actions">
+                  <a class="btn" href="https://new.land.naver.com/complexes/27371" target="_blank" rel="noopener">네이버 부동산 단지 열기 ↗</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </details>
+      </td>
+    </tr>
+<tr class="row" data-rg="bundang-seongnam" id="row-46">
+      <td class="region">분당<br>삼평</td>
+      <td class="age">18년<span class="hh-sub">748세대</span></td>
+      <td class="name">봇들4단지 <span class="py py-m">29평</span><div class="meta-tags"><span class="stn stn-seongnam">성남역 도보 20분</span></div><span class="ty">아파트 · 12개동 · 98 / 74.45㎡</span></td>
+      <td class="price min">21억 5,000 <span class="flr warn-flr">고/17층</span></td>
+      <td class="price avg">22억</td>
+      <td class="deals3"><div class="dline"><b>21억 7,000</b> <span class="dmeta">26.07.31·10층</span></div><div class="dline"><b>20억 9,000</b> <span class="dmeta">26.06.20·9층</span></div><div class="dline"><b>20억 3,000</b> <span class="dmeta">26.04.23·14층</span></div></td>
+      <td class="gap down">-0.9%</td>
+      <td class="hh n">13건</td>
+      </tr>
+<tr class="static-det" data-rg="bundang-seongnam">
+      <td colspan="8">
+        <details class="det-acc">
+          <summary>최저 매물 · 실거래 상세 보기 (봇들4단지 29평)</summary>
+          <div class="panel" style="display:block; padding:12px 14px 16px;">
+            <div class="warn">98·99㎡(29평)형은 98B·99C 두 타입을 합산했습니다.</div>
+            <div class="grid2" style="margin-top:10px">
+              <div class="box">
+                <h4><span class="bar"></span>최저가 매물 TOP 3</h4>
+                <div class="deal">
+              <div class="rank ">1</div>
+              <div class="body">
+                <div class="t1"><span class="p">21억 5,000</span> <span class="loc">408동 · 고/17층 · 남향</span></div>
+                <div class="feat">고층·화장실두개·방세개</div>
+                <div class="meta"><span>중개사4곳</span><span>확인매물 26.12.01.</span></div>
+              </div>
+            </div><div class="deal">
+              <div class="rank g">2</div>
+              <div class="body">
+                <div class="t1"><span class="p">21억 8,000</span> <span class="loc">408동 · 8/17층 · 남향</span></div>
+                <div class="feat">방세개·화장실두개·중층</div>
+                <div class="meta"><span>중개사21곳(집주인)</span><span>확인매물 26.12.03.</span></div>
+              </div>
+            </div><div class="deal">
+              <div class="rank g">3</div>
+              <div class="body">
+                <div class="t1"><span class="p">21억 8,000</span> <span class="loc">402동 · 10/17층 · 남향</span></div>
+                <div class="feat">화장실두개·방세개·중층</div>
+                <div class="meta"><span>중개사8곳(집주인)</span><span>확인매물 26.12.01.</span></div>
+              </div>
+            </div>
+              </div>
+              <div class="box">
+                <h4><span class="bar"></span>실거래 · 시세</h4>
+                <div class="rrow"><span class="k">최근 실거래</span><span class="v">21억 7,000 (2026.07.31, 10층)</span></div>
+                <div class="rrow"><span class="k">최근 3건</span><span class="v">2026.07.31 · 21억 7,000 · 10층</span></div><div class="rrow"><span class="k">&nbsp;</span><span class="v">2026.06.20 · 20억 9,000 · 9층</span></div><div class="rrow"><span class="k">&nbsp;</span><span class="v">2026.04.23 · 20억 3,000 · 14층</span></div>
+                <div class="rrow"><span class="k">한국부동산원 시세</span><span class="v">18억 8,000~21억 5,000</span></div>
+                <div class="rrow"><span class="k">전세가율</span><span class="v">37~38%</span></div>
+                <div class="rrow"><span class="k">매물 수 / 단지 세대수</span><span class="v">13건 / 748세대</span></div>
+                <div class="rrow"><span class="k">공급 / 전용</span><span class="v">98.0㎡ / 74.45㎡</span></div>
+                <div class="rrow"><span class="k">사용승인일</span><span class="v">2009.07.20 (18년차)</span></div>
+                <div class="actions">
+                  <a class="btn" href="https://new.land.naver.com/complexes/27371" target="_blank" rel="noopener">네이버 부동산 단지 열기 ↗</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </details>
+      </td>
+    </tr>
+<tr class="row" data-rg="bundang-seongnam" id="row-47">
+      <td class="region">분당<br>삼평</td>
+      <td class="age">18년<span class="hh-sub">748세대</span></td>
+      <td class="name">봇들4단지 <span class="py py-l">34평</span><div class="meta-tags"><span class="stn stn-seongnam">성남역 도보 20분</span></div><span class="ty">아파트 · 12개동 · 112 / 84㎡</span></td>
+      <td class="price min">21억 8,000 <span class="flr warn-flr">중/18층</span></td>
+      <td class="price avg">22억 7,500</td>
+      <td class="deals3"><div class="dline"><b>21억 9,000</b> <span class="dmeta">26.07.28·15층</span></div><div class="dline"><b>18억</b> <span class="dmeta">26.02.06·2층</span></div><div class="dline"><b>19억</b> <span class="dmeta">25.10.13·10층</span></div></td>
+      <td class="gap down">-0.5%</td>
+      <td class="hh n">12건</td>
+      </tr>
+<tr class="static-det" data-rg="bundang-seongnam">
+      <td colspan="8">
+        <details class="det-acc">
+          <summary>최저 매물 · 실거래 상세 보기 (봇들4단지 34평)</summary>
+          <div class="panel" style="display:block; padding:12px 14px 16px;">
+            <div class="warn">112㎡(34평)형은 112A·112B·112E 세 타입을 합산했습니다.</div>
+            <div class="grid2" style="margin-top:10px">
+              <div class="box">
+                <h4><span class="bar"></span>최저가 매물 TOP 3</h4>
+                <div class="deal">
+              <div class="rank ">1</div>
+              <div class="body">
+                <div class="t1"><span class="p">21억 8,000</span> <span class="loc">406동 · 중/18층 · 남향</span></div>
+                <div class="feat">화장실두개·방세개·중층</div>
+                <div class="meta"><span>중개사4곳</span><span>확인매물 26.11.19.</span></div>
+              </div>
+            </div><div class="deal">
+              <div class="rank g">2</div>
+              <div class="body">
+                <div class="t1"><span class="p">21억 8,000</span> <span class="loc">408동 · 중/17층 · 남동향</span></div>
+                <div class="feat">공원뷰·앞트인전망·관리깔끔</div>
+                <div class="meta"><span>판교스마트공인중개사사무소</span><span>확인매물 26.11.13.</span></div>
+              </div>
+            </div><div class="deal">
+              <div class="rank g">3</div>
+              <div class="body">
+                <div class="t1"><span class="p">22억</span> <span class="loc">403동 · 4/18층 · 남향</span></div>
+                <div class="feat">밝은정남향·트인뷰·드레스룸·수납풍부</div>
+                <div class="meta"><span>판교이지공인중개사사무소</span><span>확인매물 26.12.01.</span></div>
+              </div>
+            </div>
+              </div>
+              <div class="box">
+                <h4><span class="bar"></span>실거래 · 시세</h4>
+                <div class="rrow"><span class="k">최근 실거래</span><span class="v">21억 9,000 (2026.07.28, 15층)</span></div>
+                <div class="rrow"><span class="k">최근 3건</span><span class="v">2026.07.28 · 21억 9,000 · 15층</span></div><div class="rrow"><span class="k">&nbsp;</span><span class="v">2026.02.06 · 18억 · 2층</span></div><div class="rrow"><span class="k">&nbsp;</span><span class="v">2025.10.13 · 19억 · 10층</span></div>
+                <div class="rrow"><span class="k">한국부동산원 시세</span><span class="v">19억~21억 8,000</span></div>
+                <div class="rrow"><span class="k">전세가율</span><span class="v">38~40%</span></div>
+                <div class="rrow"><span class="k">매물 수 / 단지 세대수</span><span class="v">12건 / 748세대</span></div>
+                <div class="rrow"><span class="k">공급 / 전용</span><span class="v">112.0㎡ / 84.0㎡</span></div>
+                <div class="rrow"><span class="k">사용승인일</span><span class="v">2009.07.20 (18년차)</span></div>
+                <div class="actions">
+                  <a class="btn" href="https://new.land.naver.com/complexes/27371" target="_blank" rel="noopener">네이버 부동산 단지 열기 ↗</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </details>
+      </td>
+    </tr>
+<tr class="row" data-rg="bundang-seongnam" id="row-48">
+      <td class="region">분당<br>삼평</td>
+      <td class="age">18년<span class="hh-sub">870세대</span></td>
+      <td class="name">봇들3단지 <span class="py py-s">24평</span><div class="meta-tags"><span class="stn stn-seongnam">성남역 도보 22분</span></div><span class="ty">아파트 · 12개동 · 80.68 / 59.84㎡</span></td>
+      <td class="price min">19억 2,000 <span class="flr warn-flr">저/18층</span></td>
+      <td class="price avg">—</td>
+      <td class="deals3"><div class="dline"><b>20억 2,000</b> <span class="dmeta">26.11.21·5층</span></div><div class="dline"><b>19억 9,400</b> <span class="dmeta">26.11.13·7층</span></div><div class="dline"><b>19억 9,500</b> <span class="dmeta">26.10.31·10층</span></div></td>
+      <td class="gap down">-5.0%</td>
+      <td class="hh n">20+ (전체 54건 중 59㎡형 다수, 목록 20건 단위 표시)</td>
+      </tr>
+<tr class="static-det" data-rg="bundang-seongnam">
+      <td colspan="8">
+        <details class="det-acc">
+          <summary>최저 매물 · 실거래 상세 보기 (봇들3단지 24평)</summary>
+          <div class="panel" style="display:block; padding:12px 14px 16px;">
+            <div class="warn">80㎡(24평)형은 네이버 목록이 20건 단위로만 표시돼 매물 수를 '20+'로, 평균 호가는 '—'로 두었습니다(확인분 최저 19억 2,000).</div>
+            <div class="grid2" style="margin-top:10px">
+              <div class="box">
+                <h4><span class="bar"></span>최저가 매물 TOP 3</h4>
+                <div class="deal">
+              <div class="rank ">1</div>
+              <div class="body">
+                <div class="t1"><span class="p">19억 2,000</span> <span class="loc">303동 · 저/18층 · 남향</span></div>
+                <div class="feat">로얄타입·수리·채광굿</div>
+                <div class="meta"><span>스마트공인중개사무소</span><span>확인매물 26.12.01.</span></div>
+              </div>
+            </div><div class="deal">
+              <div class="rank g">2</div>
+              <div class="body">
+                <div class="t1"><span class="p">19억 2,500</span> <span class="loc">303동 · 저/18층 · 남향</span></div>
+                <div class="feat">화장실두개·방세개·세대당1대</div>
+                <div class="meta"><span>중개사3곳</span><span>확인매물 26.12.02.</span></div>
+              </div>
+            </div><div class="deal">
+              <div class="rank g">3</div>
+              <div class="body">
+                <div class="t1"><span class="p">19억 6,000</span> <span class="loc">304동 · 3/18층 · 남향</span></div>
+                <div class="feat">화장실두개·방세개·세대당1대</div>
+                <div class="meta"><span>중개사5곳(집주인)</span><span>확인매물 26.12.01.</span></div>
+              </div>
+            </div>
+              </div>
+              <div class="box">
+                <h4><span class="bar"></span>실거래 · 시세</h4>
+                <div class="rrow"><span class="k">최근 실거래</span><span class="v">20억 2,000 (2026.11.21, 5층)</span></div>
+                <div class="rrow"><span class="k">최근 3건</span><span class="v">2026.11.21 · 20억 2,000 · 5층</span></div><div class="rrow"><span class="k">&nbsp;</span><span class="v">2026.11.13 · 19억 9,400 · 7층</span></div><div class="rrow"><span class="k">&nbsp;</span><span class="v">2026.10.31 · 19억 9,500 · 10층</span></div>
+                <div class="rrow"><span class="k">한국부동산원 시세</span><span class="v">18억 7,000~20억 4,000</span></div>
+                <div class="rrow"><span class="k">전세가율</span><span class="v">37~38%</span></div>
+                <div class="rrow"><span class="k">매물 수 / 단지 세대수</span><span class="v">20+ (전체 54건 중 59㎡형 다수, 목록 20건 단위 표시) / 870세대</span></div>
+                <div class="rrow"><span class="k">공급 / 전용</span><span class="v">80.68㎡ / 59.84㎡</span></div>
+                <div class="rrow"><span class="k">사용승인일</span><span class="v">2009.07.28 (18년차)</span></div>
+                <div class="actions">
+                  <a class="btn" href="https://new.land.naver.com/complexes/100267" target="_blank" rel="noopener">네이버 부동산 단지 열기 ↗</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </details>
+      </td>
+    </tr>
+<tr class="row" data-rg="bundang-seongnam" id="row-49">
+      <td class="region">분당<br>삼평</td>
+      <td class="age">18년<span class="hh-sub">870세대</span></td>
+      <td class="name">봇들3단지 <span class="py py-l">30평</span><div class="meta-tags"><span class="stn stn-seongnam">성남역 도보 22분</span></div><span class="ty">아파트 · 12개동 · 100 / 74.45㎡</span></td>
+      <td class="price min">25억 5,000 <span class="flr warn-flr">중/18층</span></td>
+      <td class="price avg">25억 5,000</td>
+      <td class="deals3"><div class="dline"><b>18억</b> <span class="dmeta">25.09.03·12층</span></div><div class="dline"><b>17억 5,000</b> <span class="dmeta">25.09.12·1층</span></div><div class="dline"><b>16억 6,400</b> <span class="dmeta">25.08.14·15층</span></div></td>
+      <td class="gap up">+41.7%</td>
+      <td class="hh n">1건</td>
+      </tr>
+<tr class="static-det" data-rg="bundang-seongnam">
+      <td colspan="8">
+        <details class="det-acc">
+          <summary>최저 매물 · 실거래 상세 보기 (봇들3단지 30평)</summary>
+          <div class="panel" style="display:block; padding:12px 14px 16px;">
+            <div class="warn">100㎡(30평)형은 매물이 1건(25억 5,000)뿐이고 최근 실거래는 2025.09(18억)입니다. 호가가 실거래·시세(19억 3,000~21억 8,000)보다 17% 이상 높습니다.</div>
+            <div class="grid2" style="margin-top:10px">
+              <div class="box">
+                <h4><span class="bar"></span>최저가 매물 TOP 3</h4>
+                <div class="deal">
+              <div class="rank ">1</div>
+              <div class="body">
+                <div class="t1"><span class="p">25억 5,000</span> <span class="loc">310동 · 중/18층 · 남향</span></div>
+                <div class="feat">방세개·화장실두개·중층 (시세 대비 크게 높은 호가)</div>
+                <div class="meta"><span>중개사2곳(집주인)</span><span>확인매물 26.11.30.</span></div>
+              </div>
+            </div>
+              </div>
+              <div class="box">
+                <h4><span class="bar"></span>실거래 · 시세</h4>
+                <div class="rrow"><span class="k">최근 실거래</span><span class="v">18억 (2025.09.03, 12층)</span></div>
+                <div class="rrow"><span class="k">최근 3건</span><span class="v">2025.09.03 · 18억 · 12층</span></div><div class="rrow"><span class="k">&nbsp;</span><span class="v">2025.09.12 · 17억 5,000 · 1층</span></div><div class="rrow"><span class="k">&nbsp;</span><span class="v">2025.08.14 · 16억 6,400 · 15층</span></div>
+                <div class="rrow"><span class="k">한국부동산원 시세</span><span class="v">19억 3,000~21억 8,000</span></div>
+                <div class="rrow"><span class="k">전세가율</span><span class="v">36~37%</span></div>
+                <div class="rrow"><span class="k">매물 수 / 단지 세대수</span><span class="v">1건 / 870세대</span></div>
+                <div class="rrow"><span class="k">공급 / 전용</span><span class="v">100.0㎡ / 74.45㎡</span></div>
+                <div class="rrow"><span class="k">사용승인일</span><span class="v">2009.07.28 (18년차)</span></div>
+                <div class="actions">
+                  <a class="btn" href="https://new.land.naver.com/complexes/100267" target="_blank" rel="noopener">네이버 부동산 단지 열기 ↗</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </details>
+      </td>
+    </tr>
+<tr class="row" data-rg="bundang-seongnam" id="row-50">
+      <td class="region">분당<br>삼평</td>
+      <td class="age">18년<span class="hh-sub">870세대</span></td>
+      <td class="name">봇들3단지 <span class="py py-l">34평</span><div class="meta-tags"><span class="stn stn-seongnam">성남역 도보 22분</span></div><span class="ty">아파트 · 12개동 · 114.16 / 84.0㎡</span></td>
+      <td class="price min">23억 <span class="flr warn-flr">저/18층</span></td>
+      <td class="price avg">24억 1,700</td>
+      <td class="deals3"><div class="dline"><b>23억 5,000</b> <span class="dmeta">26.07.21·5층</span></div><div class="dline"><b>17억 5,000</b> <span class="dmeta">25.06.20·7층</span></div><div class="dline"><b>17억 5,000</b> <span class="dmeta">25.06.17·10층</span></div></td>
+      <td class="gap down">-2.1%</td>
+      <td class="hh n">3건</td>
+      </tr>
+<tr class="static-det" data-rg="bundang-seongnam">
+      <td colspan="8">
+        <details class="det-acc">
+          <summary>최저 매물 · 실거래 상세 보기 (봇들3단지 34평)</summary>
+          <div class="panel" style="display:block; padding:12px 14px 16px;">
+            
+            <div class="grid2" style="margin-top:0">
+              <div class="box">
+                <h4><span class="bar"></span>최저가 매물 TOP 3</h4>
+                <div class="deal">
+              <div class="rank ">1</div>
+              <div class="body">
+                <div class="t1"><span class="p">23억</span> <span class="loc">310동 · 저/18층 · 남서향</span></div>
+                <div class="feat">방세개·화장실두개·세대당1대</div>
+                <div class="meta"><span>중개사15곳(집주인)</span><span>확인매물 26.12.02.</span></div>
+              </div>
+            </div><div class="deal">
+              <div class="rank g">2</div>
+              <div class="body">
+                <div class="t1"><span class="p">24억 5,000</span> <span class="loc">310동 · 고/18층 · 남향</span></div>
+                <div class="feat">방세개·화장실두개·고층</div>
+                <div class="meta"><span>중개사3곳(집주인)</span><span>확인매물 26.12.03.</span></div>
+              </div>
+            </div><div class="deal">
+              <div class="rank g">3</div>
+              <div class="body">
+                <div class="t1"><span class="p">25억</span> <span class="loc">309동 · 저/15층 · 남향</span></div>
+                <div class="feat">방세개·화장실두개·세대당1대</div>
+                <div class="meta"><span>중개사3곳(집주인)</span><span>확인매물 26.11.30.</span></div>
+              </div>
+            </div>
+              </div>
+              <div class="box">
+                <h4><span class="bar"></span>실거래 · 시세</h4>
+                <div class="rrow"><span class="k">최근 실거래</span><span class="v">23억 5,000 (2026.07.21, 5층)</span></div>
+                <div class="rrow"><span class="k">최근 3건</span><span class="v">2026.07.21 · 23억 5,000 · 5층</span></div><div class="rrow"><span class="k">&nbsp;</span><span class="v">2025.06.20 · 17억 5,000 · 7층</span></div><div class="rrow"><span class="k">&nbsp;</span><span class="v">2025.06.17 · 17억 5,000 · 10층</span></div>
+                <div class="rrow"><span class="k">한국부동산원 시세</span><span class="v">20억 8,000~23억</span></div>
+                <div class="rrow"><span class="k">전세가율</span><span class="v">36%</span></div>
+                <div class="rrow"><span class="k">매물 수 / 단지 세대수</span><span class="v">3건 / 870세대</span></div>
+                <div class="rrow"><span class="k">공급 / 전용</span><span class="v">114.16㎡ / 84.0㎡</span></div>
+                <div class="rrow"><span class="k">사용승인일</span><span class="v">2009.07.28 (18년차)</span></div>
+                <div class="actions">
+                  <a class="btn" href="https://new.land.naver.com/complexes/100267" target="_blank" rel="noopener">네이버 부동산 단지 열기 ↗</a>
                 </div>
               </div>
             </div>
@@ -1349,7 +2621,7 @@
 <tr class="row" data-rg="bundang-imae" id="row-16">
       <td class="region">분당<br>이매</td>
       <td class="age">34년<span class="hh-sub">1,184세대</span></td>
-      <td class="name">이매한신 <span class="py py-s">20평</span><div class="meta-tags"><span class="walk w2">역 도보 15분</span> <span class="redev">★ 재건축 추진</span></div><span class="ty">아파트 · 12동 · 67.44 / 50㎡</span></td>
+      <td class="name">이매한신 <span class="py py-s">20평</span><div class="meta-tags"><span class="stn stn-seongnam">성남역 도보 21분</span><span class="walk w2">서현역 도보 15분</span> <span class="redev">★ 재건축 추진</span></div><span class="ty">아파트 · 12동 · 67.44 / 50㎡</span></td>
       <td class="price min">15억 <span class="flr ">고/15층</span></td>
       <td class="price avg">—</td>
       <td class="deals3"><div class="dline"><b>15억 6,500</b> <span class="dmeta">26.11.17·10층</span></div><div class="dline"><b>14억 6,000</b> <span class="dmeta">26.10.30·1층</span></div><div class="dline"><b>15억 4,000</b> <span class="dmeta">26.10.22·3층</span></div></td>
@@ -1406,7 +2678,7 @@
 <tr class="row" data-rg="bundang-imae" id="row-17">
       <td class="region">분당<br>이매</td>
       <td class="age">34년<span class="hh-sub">1,184세대</span></td>
-      <td class="name">이매한신 <span class="py py-m">25평</span><div class="meta-tags"><span class="walk w2">역 도보 15분</span> <span class="redev">★ 재건축 추진</span></div><span class="ty">아파트 · 12동 · 84 / 66㎡</span></td>
+      <td class="name">이매한신 <span class="py py-m">25평</span><div class="meta-tags"><span class="stn stn-seongnam">성남역 도보 21분</span><span class="walk w2">서현역 도보 15분</span> <span class="redev">★ 재건축 추진</span></div><span class="ty">아파트 · 12동 · 84 / 66㎡</span></td>
       <td class="price min">18억 <span class="flr warn-flr">12/12층</span></td>
       <td class="price avg">18억 3,800</td>
       <td class="deals3"><div class="dline"><b>17억 1,500</b> <span class="dmeta">26.10.28·1층</span></div><div class="dline"><b>17억 4,000</b> <span class="dmeta">26.10.27·2층</span></div><div class="dline"><b>11억 8,600</b> <span class="out">이상거래</span> <span class="dmeta">26.10.26·8층</span></div></td>
@@ -1463,7 +2735,7 @@
 <tr class="row" data-rg="bundang-imae" id="row-18">
       <td class="region">분당<br>이매</td>
       <td class="age">34년<span class="hh-sub">1,184세대</span></td>
-      <td class="name">이매한신 <span class="py py-l">32평</span><div class="meta-tags"><span class="walk w2">역 도보 15분</span> <span class="redev">★ 재건축 추진</span></div><span class="ty">아파트 · 12동 · 104 / 84㎡</span></td>
+      <td class="name">이매한신 <span class="py py-l">32평</span><div class="meta-tags"><span class="stn stn-seongnam">성남역 도보 21분</span><span class="walk w2">서현역 도보 15분</span> <span class="redev">★ 재건축 추진</span></div><span class="ty">아파트 · 12동 · 104 / 84㎡</span></td>
       <td class="price min">19억 <span class="flr ">1/20층</span></td>
       <td class="price avg">20억 1,900</td>
       <td class="deals3"><div class="dline"><b>20억 1,500</b> <span class="dmeta">26.11.18·7층</span></div><div class="dline"><b>14억</b> <span class="out">이상거래</span> <span class="dmeta">26.10.21·13층</span></div><div class="dline"><b>19억 5,700</b> <span class="dmeta">26.07.24·16층</span></div></td>
@@ -1520,7 +2792,7 @@
 <tr class="row" data-rg="bundang-imae" id="row-19">
       <td class="region">분당<br>이매</td>
       <td class="age">34년<span class="hh-sub">1,132세대</span></td>
-      <td class="name">아름4단지두산삼호 <span class="py py-s">21평</span><div class="meta-tags"><span class="walk w3">역 도보 24분</span> <span class="redev">★ 재건축 추진</span></div><span class="ty">아파트 · 24동 · 71.27 / 50㎡</span></td>
+      <td class="name">아름4단지두산삼호 <span class="py py-s">21평</span><div class="meta-tags"><span class="stn stn-seongnam">성남역 도보 19분</span><span class="walk w3">야탑역 도보 24분</span> <span class="redev">★ 재건축 추진</span></div><span class="ty">아파트 · 24동 · 71.27 / 50㎡</span></td>
       <td class="price min">매물 없음 <span class="flr "></span></td>
       <td class="price avg">—</td>
       <td class="deals3"><div class="dline"><b>13억</b> <span class="dmeta">26.04.22·4층</span></div><div class="dline"><b>13억 3,000</b> <span class="dmeta">26.04.18·1층</span></div><div class="dline"><b>12억 5,000</b> <span class="dmeta">26.04.08·1층</span></div></td>
@@ -1556,7 +2828,7 @@
 <tr class="row" data-rg="bundang-imae" id="row-20">
       <td class="region">분당<br>이매</td>
       <td class="age">34년<span class="hh-sub">1,132세대</span></td>
-      <td class="name">아름4단지두산삼호 <span class="py py-l">30평</span><div class="meta-tags"><span class="walk w3">역 도보 24분</span> <span class="redev">★ 재건축 추진</span></div><span class="ty">아파트 · 24동 · 102 / 84㎡</span></td>
+      <td class="name">아름4단지두산삼호 <span class="py py-l">30평</span><div class="meta-tags"><span class="stn stn-seongnam">성남역 도보 19분</span><span class="walk w3">야탑역 도보 24분</span> <span class="redev">★ 재건축 추진</span></div><span class="ty">아파트 · 24동 · 102 / 84㎡</span></td>
       <td class="price min">17억 6,000 <span class="flr warn-flr">1/10층</span></td>
       <td class="price avg">18억 1,000</td>
       <td class="deals3"><div class="dline"><b>17억 7,000</b> <span class="dmeta">26.10.29·3층</span></div><div class="dline"><b>17억 9,000</b> <span class="dmeta">26.10.22·10층</span></div><div class="dline"><b>17억 9,000</b> <span class="dmeta">26.07.01·9층</span></div></td>
@@ -1613,7 +2885,7 @@
 <tr class="row" data-rg="bundang-imae" id="row-21">
       <td class="region">분당<br>이매</td>
       <td class="age">34년<span class="hh-sub">1,132세대</span></td>
-      <td class="name">아름4단지두산삼호 <span class="py py-l">37평</span><div class="meta-tags"><span class="walk w3">역 도보 24분</span> <span class="redev">★ 재건축 추진</span></div><span class="ty">아파트 · 24동 · 123 / 101㎡</span></td>
+      <td class="name">아름4단지두산삼호 <span class="py py-l">37평</span><div class="meta-tags"><span class="stn stn-seongnam">성남역 도보 19분</span><span class="walk w3">야탑역 도보 24분</span> <span class="redev">★ 재건축 추진</span></div><span class="ty">아파트 · 24동 · 123 / 101㎡</span></td>
       <td class="price min">19억 9,000 <span class="flr ">9/19층</span></td>
       <td class="price avg">19억 9,000</td>
       <td class="deals3"><div class="dline"><b>17억 9,000</b> <span class="dmeta">26.04.14·8층</span></div><div class="dline"><b>17억 4,500</b> <span class="dmeta">26.01.12·1층</span></div><div class="dline"><b>17억 8,000</b> <span class="dmeta">25.10.18·7층</span></div></td>
@@ -2045,16 +3317,16 @@
   <div class="foot">
     <h3>산정 기준</h3>
     <ul>
-      <li><b>가격</b> — 네이버 부동산(2026.11.27 조회) 매매 매물의 <b>호가</b>. 확인매물(중개사 다수 등록분은 <b>동일매물 묶기</b>로 1건 처리)과 공인중개사협회매물을 합쳐 집계했습니다.</li>
+      <li><b>가격</b> — 네이버 부동산(2026.12.04 조회) 매매 매물의 <b>호가</b>. 확인매물(중개사 다수 등록분은 <b>동일매물 묶기</b>로 1건 처리)과 공인중개사협회매물을 합쳐 집계했습니다.</li>
       <li><b>최저 매물가</b> — 해당 평형 매물 중 가장 낮은 호가. 여러 중개사가 같은 호실을 다른 가격으로 올린 경우(<span style="color:#1e3a5f;font-weight:700">예: 20억~22억</span>)는 <b>낮은 쪽</b>을 최저가로 봤습니다.</li>
       <li><b>평균 매물가</b> — 같은 목록의 각 매물 가격을 단순 평균. 표시가 범위인 매물은 <b>범위의 중간값</b>으로 계산했습니다(예: 18억~19억 → 18억 5,000). 매물이 1건뿐이면 최저가 = 평균가입니다.</li>
       <li><b>실거래가</b> — 네이버 부동산 단지 &lsquo;시세/실거래가&rsquo; 탭의 국토교통부 매매 실거래(계약월·층). 가장 최근 건을 대표값으로 적었고, 상세 패널에 최근 3건을 함께 실었습니다.</li>
       <li><b>실거래 대비</b> — (최저 매물가 − 최근 실거래가) ÷ 최근 실거래가. <span style="color:#2563eb;font-weight:700">파랑</span>은 실거래보다 싼 호가, <span style="color:#dc2626;font-weight:700">빨강</span>은 비싼 호가입니다.</li>
       <li><b>연차</b> — 사용승인일 기준(네이버 표기 연차). <b>세대수</b>는 단지 전체 세대수입니다.</li>
       <li><b>매물 없음</b> — 네이버에 해당 평형 매물이 등록되지 않은 경우로, 추정값을 넣지 않았습니다.</li>
-      <li><b>중개사 연락처</b> — 요청에 따라 중개사 전화번호는 수집·표시하지 않습니다. 각 행의 <b>네이버 부동산 단지 열기</b>로 매물 상세에서 직접 확인하실 수 있습니다.</li><li><b>평형 라벨 색상</b> — 회색은 20~24평(25평 미만), 하늘색은 <b>25~29평(선호 평형)</b>, 남보라색은 30평대 이상입니다.</li><li><b>지역 색상</b> — 남색은 강남 수서, 그린 계열은 성남 분당(이매·야탑·미금 톤 구분), 버건디는 용인 수지입니다. 행 왼쪽 띠와 지역 칸 색으로 구분됩니다.</li><li><b>재건축 추진</b> — <b>★ 재건축 선정</b>(분당 이매촌1 2차 특별정비구역 선정), <b>★ 재건축 추진</b>(수서 까치·이매한신·아름4·장미1·까치롯데선경)을 표시했습니다.</li><li><b>역 도보</b> — 가장 가까운 역까지 카카오맵 도보 경로 기준 추정 시간입니다. 10분 미만은 회색, 10~14분은 연한 빨강, 15~19분은 중간 빨강, 20분 이상은 진한 빨강으로 오래 걸릴수록 진하게 표시했습니다.</li><li><b>신규 추가 단지</b> — 이매한신·아름4단지두산삼호·장미8단지현대·까치롯데,선경·신정8단지현대성우는 2026.11.27 조회 기준이며, 네이버 목록이 20건 단위로 표시돼 매물 수가 20건을 넘어 전체를 확인하지 못한 평형은 &lsquo;20+&rsquo;로 표시하고 평균 호가는 &lsquo;—&rsquo;로 두었습니다(나머지는 확인된 매물 전체 기준).</li>
+      <li><b>중개사 연락처</b> — 요청에 따라 중개사 전화번호는 수집·표시하지 않습니다. 각 행의 <b>네이버 부동산 단지 열기</b>로 매물 상세에서 직접 확인하실 수 있습니다.</li><li><b>평형 라벨 색상</b> — 회색은 20~24평(25평 미만), 하늘색은 <b>25~29평(선호 평형)</b>, 남보라색은 30평대 이상입니다.</li><li><b>지역 색상</b> — 남색은 강남 수서, 그린 계열은 성남 분당(이매·야탑·미금 톤 구분), 버건디는 용인 수지입니다. 행 왼쪽 띠와 지역 칸 색으로 구분됩니다.</li><li><b>재건축 추진</b> — <b>★ 재건축 선정</b>(분당 이매촌1 2차 특별정비구역 선정), <b>★ 재건축 추진</b>(수서 까치·이매한신·아름4·장미1·까치롯데선경)을 표시했습니다.</li><li><b>역 도보</b> — 가장 가까운 역까지 카카오맵 도보 경로 기준 추정 시간입니다. 10분 미만은 회색, 10~14분은 연한 빨강, 15~19분은 중간 빨강, 20분 이상은 진한 빨강으로 오래 걸릴수록 진하게 표시했습니다.</li><li><b>신규 추가 단지(2026.12.04)</b> — 이매역·성남역 생활권 500세대 이상 20~30평대 9개 단지 22개 평형을 추가했습니다: 이매금강·이매청구·이매진흥·아름1단지건영·아름5단지풍림(분당 이매) · 봇들9단지금호어울림·봇들7단지엔파트·봇들4단지·봇들3단지(분당 삼평·성남역). 아름2단지 한성(240세대)·아름3단지 태영(414세대)·봇들8단지(447세대)는 500세대 미만으로, 봇들1·2단지와 백현마을은 성남역 도보 20분을 넘어 제외했습니다.</li><li><b>역 라벨</b> — 단지명 아래 <b>이매역 도보 N분</b>(남보라)·<b>성남역 도보 N분</b>(청록) 배지로 가장 가까운 역과 도보 시간을 표시했습니다. 도보 시간은 카카오맵 도보 경로 기준 추정값이며, 실제와 다를 수 있습니다.</li><li><b>일부 평형의 매물 수</b> — 네이버 목록이 20건 단위로만 표시돼 20건을 넘는 평형은 &lsquo;20+&rsquo;, 평균 호가는 &lsquo;—&rsquo;로 두었습니다(봇들3단지 24평).</li>
     </ul>
-    <p class="src">출처: 네이버페이 부동산 new.land.naver.com — 2026.11.27 조회 (단지 정보·매물 목록·시세/실거래가). 호가는 매일 바뀌며, 중개사 연락처는 표시하지 않습니다.</p>
+    <p class="src">출처: 네이버페이 부동산 new.land.naver.com — 2026.12.04 조회 (단지 정보·매물 목록·시세/실거래가). 호가는 매일 바뀌며, 중개사 연락처는 표시하지 않습니다.</p>
   </div>
 </div>
 
