@@ -3288,12 +3288,20 @@
 <script>
 (function () {
   var ZOOM = 16;
-  function loadMap(slot) {
-    if (!slot || slot.getAttribute("data-loaded") === "1") return;
+  var NAVER_KEY = "r8rn9c6q49";
+  var sdkState = 0; // 0: idle, 1: loading, 2: ready, -1: fallback
+  var queue = [];
+
+  window.navermap_authFailure = function () {
+    sdkState = -1;
+    flushQueue();
+  };
+
+  function loadFallback(slot) {
+    if (!slot || slot.getAttribute("data-loaded") === "fb") return;
     var lat = slot.getAttribute("data-lat"), lng = slot.getAttribute("data-lng");
-    if (!lat || !lng) return;
     var q = slot.getAttribute("data-q") || "";
-    slot.setAttribute("data-loaded", "1");
+    slot.setAttribute("data-loaded", "fb");
     var f = document.createElement("iframe");
     f.src = "https://maps.google.com/maps?q=" + lat + "," + lng + "&z=" + ZOOM + "&hl=ko&output=embed";
     f.loading = "lazy";
@@ -3303,12 +3311,66 @@
     slot.innerHTML = "";
     slot.appendChild(f);
   }
+
+  function renderNaver(slot) {
+    if (!slot || slot.getAttribute("data-loaded") === "1") return;
+    var lat = parseFloat(slot.getAttribute("data-lat"));
+    var lng = parseFloat(slot.getAttribute("data-lng"));
+    var q = slot.getAttribute("data-q") || "";
+    if (isNaN(lat) || isNaN(lng)) return;
+    slot.setAttribute("data-loaded", "1");
+    slot.innerHTML = "";
+    try {
+      var pos = new window.naver.maps.LatLng(lat, lng);
+      var map = new window.naver.maps.Map(slot, {
+        center: pos,
+        zoom: ZOOM,
+        zoomControl: true,
+        zoomControlOptions: { position: window.naver.maps.Position.TOP_RIGHT }
+      });
+      new window.naver.maps.Marker({ position: pos, map: map, title: q });
+    } catch (err) {
+      loadFallback(slot);
+    }
+  }
+
+  function flushQueue() {
+    var list = queue.slice();
+    queue.length = 0;
+    list.forEach(function (slot) {
+      if (sdkState === 2 && window.naver && window.naver.maps) renderNaver(slot);
+      else loadFallback(slot);
+    });
+  }
+
+  function ensureSdk(cbSlot) {
+    if (sdkState === 2 && window.naver && window.naver.maps) { renderNaver(cbSlot); return; }
+    if (sdkState === -1) { loadFallback(cbSlot); return; }
+    queue.push(cbSlot);
+    if (sdkState === 1) return;
+    sdkState = 1;
+    var s = document.createElement("script");
+    s.src = "https://oapi.map.naver.com/openapi/v3/maps.js?ncpKeyId=" + NAVER_KEY;
+    s.async = true;
+    s.onload = function () {
+      if (sdkState !== -1 && window.naver && window.naver.maps) sdkState = 2;
+      else sdkState = -1;
+      flushQueue();
+    };
+    s.onerror = function () {
+      sdkState = -1;
+      flushQueue();
+    };
+    document.head.appendChild(s);
+  }
+
   document.addEventListener("toggle", function (e) {
     var el = e.target;
     if (!el || el.tagName !== "DETAILS" || !el.open) return;
-    loadMap(el.querySelector(".map-slot"));
+    var slot = el.querySelector(".map-slot");
+    if (!slot || slot.getAttribute("data-loaded")) return;
+    ensureSdk(slot);
   }, true);
-  /* 주소에 #row-… 처럼 특정 행이 열린 채로 들어오는 경우는 없으므로 최초 로딩은 건너뛴다 */
 })();
 </script>
 </body>
