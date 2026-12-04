@@ -403,7 +403,7 @@
 <div class="wrap">
 
   <header class="hero">
-    <div class="hero-top"><h1>수서 · 분당 · 수지 <span class="tag">매물 비교</span></h1><span class="last-upd" id="last-updated">Last updated: 2026-12-04 15:25 KST</span></div>
+    <div class="hero-top"><h1>수서 · 분당 · 수지 <span class="tag">매물 비교</span></h1><span class="last-upd" id="last-updated">Last updated: 2026-12-04 18:15 KST</span></div>
     <p class="sub">27개 단지 58개 평형의 <b>매매 호가</b>와 <b>실거래가</b>를 한 표에 모았습니다. 행을 누르면 최저가 매물과 최근 실거래, 네이버 부동산 바로가기, <b>단지 위치 지도</b>가 열립니다. 이번에 <b>이매동에서 빠져 있던 9개 단지 15개 평형</b>을 추가했습니다 — 이매촌 3·9단지(동신), 이매촌7단지(성지), 이매촌5단지(동부코오롱), 아름마을 2·3·6·7단지, 이매포스파크까지 <b>세대수 500 미만 단지도 포함</b>했습니다. 표 위에는 <b>최저매물 변동</b> 상자를 새로 넣어 최저가가 오른 곳·내려간 곳·새로 들어온 곳을 바로 볼 수 있습니다.<br><span style="font-size:12.5px">※ <b>이매역 도보</b>(남보라) · <b>성남역 도보</b>(청록) 배지는 카카오맵 도보 경로 추정 시간입니다. 10분 이상인 단지는 그대로 두고 배지로만 표시했습니다. 이매·장미마을(재건축 추진 단지)은 호가가 실거래보다 <b>10~20% 높게</b> 형성돼 있어 &lsquo;실거래 대비&rsquo; 칸을 함께 보셔야 합니다.</span></p>
     <div class="chips">
       <span class="chip">기준일 <b>2026.12.04</b></span>
@@ -421,7 +421,7 @@
       <div class="kpi"><div class="k">표시 평형 수</div><div class="v" id="k-rows">58<small>개 평형 · 568건</small></div></div>
     </div>
     <div class="chgbox" id="chg-box">
-      <div class="chg-head"><span class="chg-ttl"><span class="bar"></span>최저매물 변동</span><span class="chg-badge live">직전 점검(13:05) 대비 변동 1건</span></div>
+      <div class="chg-head"><span class="chg-ttl"><span class="bar"></span>최저매물 변동</span><span class="chg-badge">직전 점검(15:25) 대비 변동 없음</span></div>
       <ul class="chg-list">
         <li class="chg-item"><a class="nm" href="#row-42">아름5단지풍림 37평</a><span class="chg-tag new">신규 최저가</span><span class="chg-val">23억 5,000 → 23억</span><span class="chg-diff down">-5,000만</span><span class="chg-time">12-04 15:25 점검</span></li>
         <li class="chg-item"><a class="nm" href="#row-9">장미1단지코오롱 23평</a><span class="chg-tag up">최저매물 빠짐</span><span class="chg-val">14억 → 14억 3,000</span><span class="chg-diff up">+3,000만</span><span class="chg-time">12-04 09:13 점검</span></li>
@@ -4267,12 +4267,20 @@
 <script>
 (function () {
   var ZOOM = 16;
-  function loadMap(slot) {
-    if (!slot || slot.getAttribute("data-loaded") === "1") return;
+  var NAVER_KEY = "r8rn9c6q49";
+  var sdkState = 0; // 0: idle, 1: loading, 2: ready, -1: fallback
+  var queue = [];
+
+  window.navermap_authFailure = function () {
+    sdkState = -1;
+    flushQueue();
+  };
+
+  function loadFallback(slot) {
+    if (!slot || slot.getAttribute("data-loaded") === "fb") return;
     var lat = slot.getAttribute("data-lat"), lng = slot.getAttribute("data-lng");
-    if (!lat || !lng) return;
     var q = slot.getAttribute("data-q") || "";
-    slot.setAttribute("data-loaded", "1");
+    slot.setAttribute("data-loaded", "fb");
     var f = document.createElement("iframe");
     f.src = "https://maps.google.com/maps?q=" + lat + "," + lng + "&z=" + ZOOM + "&hl=ko&output=embed";
     f.loading = "lazy";
@@ -4282,12 +4290,66 @@
     slot.innerHTML = "";
     slot.appendChild(f);
   }
+
+  function renderNaver(slot) {
+    if (!slot || slot.getAttribute("data-loaded") === "1") return;
+    var lat = parseFloat(slot.getAttribute("data-lat"));
+    var lng = parseFloat(slot.getAttribute("data-lng"));
+    var q = slot.getAttribute("data-q") || "";
+    if (isNaN(lat) || isNaN(lng)) return;
+    slot.setAttribute("data-loaded", "1");
+    slot.innerHTML = "";
+    try {
+      var pos = new window.naver.maps.LatLng(lat, lng);
+      var map = new window.naver.maps.Map(slot, {
+        center: pos,
+        zoom: ZOOM,
+        zoomControl: true,
+        zoomControlOptions: { position: window.naver.maps.Position.TOP_RIGHT }
+      });
+      new window.naver.maps.Marker({ position: pos, map: map, title: q });
+    } catch (err) {
+      loadFallback(slot);
+    }
+  }
+
+  function flushQueue() {
+    var list = queue.slice();
+    queue.length = 0;
+    list.forEach(function (slot) {
+      if (sdkState === 2 && window.naver && window.naver.maps) renderNaver(slot);
+      else loadFallback(slot);
+    });
+  }
+
+  function ensureSdk(cbSlot) {
+    if (sdkState === 2 && window.naver && window.naver.maps) { renderNaver(cbSlot); return; }
+    if (sdkState === -1) { loadFallback(cbSlot); return; }
+    queue.push(cbSlot);
+    if (sdkState === 1) return;
+    sdkState = 1;
+    var s = document.createElement("script");
+    s.src = "https://oapi.map.naver.com/openapi/v3/maps.js?ncpKeyId=" + NAVER_KEY;
+    s.async = true;
+    s.onload = function () {
+      if (sdkState !== -1 && window.naver && window.naver.maps) sdkState = 2;
+      else sdkState = -1;
+      flushQueue();
+    };
+    s.onerror = function () {
+      sdkState = -1;
+      flushQueue();
+    };
+    document.head.appendChild(s);
+  }
+
   document.addEventListener("toggle", function (e) {
     var el = e.target;
     if (!el || el.tagName !== "DETAILS" || !el.open) return;
-    loadMap(el.querySelector(".map-slot"));
+    var slot = el.querySelector(".map-slot");
+    if (!slot || slot.getAttribute("data-loaded")) return;
+    ensureSdk(slot);
   }, true);
-  /* 주소에 #row-… 처럼 특정 행이 열린 채로 들어오는 경우는 없으므로 최초 로딩은 건너뛴다 */
 })();
 </script>
 </body>
