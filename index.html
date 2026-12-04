@@ -332,16 +332,47 @@
   .stn{display:inline-block; font-size:10.5px; font-weight:800; border-radius:5px; padding:1px 5px;
     border:1px solid #c7d2fe; color:#3730a3; background:#eef2ff; white-space:nowrap; letter-spacing:-.2px;}
   .stn.stn-seongnam{border-color:#99f6e4; color:#0f766e; background:#f0fdfa;}
-  tr.row[data-rg="bundang-seongnam"] td.region{background:#f0fdfa; color:#0f766e; border-right-color:#99f6e4; border-left:4px solid #0f766e;}
-  tr.row[data-rg="bundang-seongnam"].open td{background:#f7fefc;}
-  tr.row[data-rg="bundang-seongnam"] td.price.min{color:#0f766e;}
-  tr.static-det[data-rg="bundang-seongnam"] td{border-left:4px solid #0f766e;}
-  tr.static-det[data-rg="bundang-seongnam"] .panel h4{color:#0f766e;}
-  tr.static-det[data-rg="bundang-seongnam"] .panel h4 .bar{background:#0f766e;}
-  tr.static-det[data-rg="bundang-seongnam"] .deal .rank{background:#0f766e;} tr.static-det[data-rg="bundang-seongnam"] .deal .rank.g{background:#ccfbf1; color:#0f766e;}
-  tr.static-det[data-rg="bundang-seongnam"] .box{border-color:#ccfbf1;}
-  tr.static-det[data-rg="bundang-seongnam"] .btn{border-color:#0f766e !important; background:#0f766e !important; color:#fff !important;}
-  @media (max-width:820px){ tr.row[data-rg="bundang-seongnam"] td.region{border-left:0; box-shadow:inset 3px 0 0 #0f766e;} }
+
+  /* ── TOP 3 매물 카드 링크 (articleNo 링크 부착 준비) ── */
+  .deal{position:relative; border-radius:10px;}
+  a.deal-link{
+    display:flex; gap:9px; text-decoration:none; color:inherit; cursor:pointer;
+    padding-left:7px; padding-right:7px; margin-left:-7px; margin-right:-7px;
+    border-radius:10px; transition:background .14s ease, box-shadow .14s ease;
+  }
+  a.deal-link:hover, a.deal-link:focus-visible{background:#eef4fb; box-shadow:inset 0 0 0 1px #cbd5e1;}
+  a.deal-link:active{background:#e2eaf5;}
+  a.deal-link::after{
+    content:"↗"; position:absolute; top:8px; right:7px; font-size:12px; font-weight:800;
+    color:#94a3b8; opacity:0; transition:opacity .14s ease, color .14s ease;
+  }
+  a.deal-link:hover::after, a.deal-link:focus-visible::after{opacity:1; color:var(--teal);}
+  a.deal-link .p{text-decoration:underline; text-decoration-color:transparent; text-underline-offset:2px; transition:text-decoration-color .14s ease;}
+  a.deal-link:hover .p{text-decoration-color:currentColor;}
+
+  /* ── 단지 위치 지도 (펼칠 때 지연 로딩) ── */
+  .map-box{margin-top:12px; background:#fff; border:1px solid #e2e8f0; border-radius:12px; padding:10px 11px 11px;}
+  .map-head{display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; margin-bottom:8px;}
+  .map-head .ttl{display:inline-flex; align-items:center; gap:6px; font-size:12.5px; font-weight:800; color:var(--teal-d);}
+  .map-head .ttl .bar{width:3px; height:12px; background:var(--teal); border-radius:2px;}
+  .map-head a.map-link{
+    font-size:11.5px; font-weight:800; color:var(--teal-d); text-decoration:none;
+    border:1px solid #cbd5e1; border-radius:8px; padding:4px 9px; background:#f8fafc; white-space:nowrap;
+  }
+  .map-head a.map-link:hover{border-color:var(--teal); background:#eef2f7;}
+  .map-slot{position:relative; height:210px; border-radius:10px; overflow:hidden; background:#f1f5f9; border:1px solid #eef2f7;}
+  .map-slot iframe{display:block; width:100%; height:100%; border:0;}
+  .map-slot .map-load{display:flex; align-items:center; justify-content:center; height:100%; font-size:12px; font-weight:700; color:#94a3b8;}
+  tr.static-det[data-rg="suseo"] .map-head .ttl{color:#1e3a5f;} tr.static-det[data-rg="suseo"] .map-head .ttl .bar{background:#1e3a5f;}
+  tr.static-det[data-rg="bundang-imae"] .map-head .ttl{color:#15803d;} tr.static-det[data-rg="bundang-imae"] .map-head .ttl .bar{background:#15803d;}
+  tr.static-det[data-rg="bundang-yatap"] .map-head .ttl{color:#047857;} tr.static-det[data-rg="bundang-yatap"] .map-head .ttl .bar{background:#047857;}
+  tr.static-det[data-rg="bundang-migeum"] .map-head .ttl{color:#4d7c0f;} tr.static-det[data-rg="bundang-migeum"] .map-head .ttl .bar{background:#4d7c0f;}
+  tr.static-det[data-rg="suji"] .map-head .ttl{color:#b91c1c;} tr.static-det[data-rg="suji"] .map-head .ttl .bar{background:#b91c1c;}
+  @media (max-width:820px){
+    .map-slot{height:180px;}
+    .map-head .ttl{font-size:12px;}
+    .map-head a.map-link{font-size:11px; padding:3px 8px;}
+  }
 </style>
 </head>
 <body>
@@ -349,21 +380,21 @@
 
   <header class="hero">
     <div class="hero-top"><h1>수서 · 분당 · 수지 <span class="tag">매물 비교</span></h1><span class="last-upd" id="last-updated">Last updated: 2026-12-04 09:13 KST</span></div>
-    <p class="sub">22개 단지 51개 평형의 <b>매매 호가</b>와 <b>실거래가</b>를 한 표에 모았습니다. 행을 누르면 최저가 매물과 최근 실거래, 네이버 부동산 바로가기가 열립니다. 이번에 <b>이매역·성남역 생활권 9개 단지</b>(이매금강·이매청구·이매진흥·아름1단지건영·아름5단지풍림 · 봇들9단지·봇들7단지·봇들4단지·봇들3단지)를 추가하고, 모든 이매·성남역 권역 단지에 <b>역 라벨 배지</b>(이매역/성남역 도보 N분)를 붙였습니다.<br><span style="font-size:12.5px">※ <b>이매역 도보</b>(남보라) · <b>성남역 도보</b>(청록) 배지는 카카오맵 도보 경로 추정 시간입니다. 10분 이상인 단지는 그대로 두고 배지로만 표시했습니다. 이매·장미마을(재건축 추진 단지)은 호가가 실거래보다 <b>10~20% 높게</b> 형성돼 있어 &lsquo;실거래 대비&rsquo; 칸을 함께 보셔야 합니다.</span></p>
+    <p class="sub">18개 단지 43개 평형의 <b>매매 호가</b>와 <b>실거래가</b>를 한 표에 모았습니다. 행을 누르면 최저가 매물과 최근 실거래, 네이버 부동산 바로가기, <b>단지 위치 지도</b>가 열립니다. 이번에 <b>분당 삼평(성남역) 봇들 3·4·7·9단지</b> 8개 평형을 표에서 빼고, 펼치는 곳마다 <b>단지 대략 위치 지도</b>를 넣었습니다(펼칠 때만 불러오는 지연 로딩).<br><span style="font-size:12.5px">※ <b>이매역 도보</b>(남보라) · <b>성남역 도보</b>(청록) 배지는 카카오맵 도보 경로 추정 시간입니다. 10분 이상인 단지는 그대로 두고 배지로만 표시했습니다. 이매·장미마을(재건축 추진 단지)은 호가가 실거래보다 <b>10~20% 높게</b> 형성돼 있어 &lsquo;실거래 대비&rsquo; 칸을 함께 보셔야 합니다.</span></p>
     <div class="chips">
       <span class="chip">기준일 <b>2026.12.04</b></span>
       <span class="chip">거래 <b>매매</b></span>
-      <span class="chip">실매물 <b id="c-total">495</b>건</span>
+      <span class="chip">실매물 <b id="c-total">422</b>건</span>
       <span class="chip">동일매물 묶기 <b>적용</b></span>
       <span class="chip">확인매물 + 협회매물 <b>통합</b></span>
-      <span class="chip">단지 <b>22곳</b> / 평형 <b>51개</b></span>
-    <div class="legend"><span><i style="background:#1e3a5f"></i>강남 수서</span><span><i style="background:#15803d"></i>성남 분당</span><span><i style="background:#0f766e"></i>분당 삼평(성남역)</span><span><i style="background:#b91c1c"></i>용인 수지</span><span style="color:#b45309"><i style="background:#fbbf24"></i>역 도보 10분 이상</span></div>
+      <span class="chip">단지 <b>18곳</b> / 평형 <b>43개</b></span>
+    <div class="legend"><span><i style="background:#1e3a5f"></i>강남 수서</span><span><i style="background:#15803d"></i>성남 분당</span><span><i style="background:#b91c1c"></i>용인 수지</span><span style="color:#b45309"><i style="background:#fbbf24"></i>역 도보 10분 이상</span></div>
     </div>
     <div class="kpis">
       <a href="#row-28" class="kpi hi kpi-link"><div class="k">최저 매물가 <span class="go">바로가기 ↓</span></div><div class="v" id="k-min">11억 5,000 <small>신정8단지현대성우 25평</small></div></a>
-      <div class="kpi"><div class="k">전체 매물평균</div><div class="v" id="k-avg">18억 8,600</div></div>
+      <div class="kpi"><div class="k">전체 매물평균</div><div class="v" id="k-avg">17억 8,300</div></div>
       <a href="#row-8" class="kpi kpi-link"><div class="k">실거래 대비 가장 낮은 곳 <span class="go">바로가기 ↓</span></div><div class="v" id="k-gap" style="font-size:15px">장미1단지동부 32평 <small style="color:#2563eb">-10.9%</small></div></a>
-      <div class="kpi"><div class="k">표시 평형 수</div><div class="v" id="k-rows">51<small>개 평형 · 495건</small></div></div>
+      <div class="kpi"><div class="k">표시 평형 수</div><div class="v" id="k-rows">43<small>개 평형 · 422건</small></div></div>
     </div>
   </header>
 
@@ -449,6 +480,10 @@
                 </div>
               </div>
             </div>
+            <div class="map-box">
+              <div class="map-head"><span class="ttl"><span class="bar"></span>단지 위치 (대략)</span><a class="map-link" href="https://map.naver.com/p/search/%EA%B9%8C%EC%B9%98%EB%A7%88%EC%9D%84%EC%95%84%ED%8C%8C%ED%8A%B8" target="_blank" rel="noopener">네이버 지도에서 위치 보기 ↗</a></div>
+              <div class="map-slot" data-lat="37.484736" data-lng="127.087618" data-q="까치마을"><span class="map-load">펼칠 때 지도를 불러옵니다</span></div>
+            </div>
           </div>
         </details>
       </td>
@@ -509,6 +544,10 @@
                   <a class="btn ghost" href="https://new.land.naver.com/complexes/2493" target="_blank" rel="noopener">매물 목록 보기</a>
                 </div>
               </div>
+            </div>
+            <div class="map-box">
+              <div class="map-head"><span class="ttl"><span class="bar"></span>단지 위치 (대략)</span><a class="map-link" href="https://map.naver.com/p/search/%EC%9D%B4%EB%A7%A4%EC%B4%8C%EC%82%BC%EC%84%B1%EC%95%84%ED%8C%8C%ED%8A%B8" target="_blank" rel="noopener">네이버 지도에서 위치 보기 ↗</a></div>
+              <div class="map-slot" data-lat="37.401630" data-lng="127.126973" data-q="이매삼성"><span class="map-load">펼칠 때 지도를 불러옵니다</span></div>
             </div>
           </div>
         </details>
@@ -571,6 +610,10 @@
                 </div>
               </div>
             </div>
+            <div class="map-box">
+              <div class="map-head"><span class="ttl"><span class="bar"></span>단지 위치 (대략)</span><a class="map-link" href="https://map.naver.com/p/search/%EC%9D%B4%EB%A7%A4%EC%B4%8C%EC%82%BC%EC%84%B1%EC%95%84%ED%8C%8C%ED%8A%B8" target="_blank" rel="noopener">네이버 지도에서 위치 보기 ↗</a></div>
+              <div class="map-slot" data-lat="37.401630" data-lng="127.126973" data-q="이매삼성"><span class="map-load">펼칠 때 지도를 불러옵니다</span></div>
+            </div>
           </div>
         </details>
       </td>
@@ -632,6 +675,10 @@
                 </div>
               </div>
             </div>
+            <div class="map-box">
+              <div class="map-head"><span class="ttl"><span class="bar"></span>단지 위치 (대략)</span><a class="map-link" href="https://map.naver.com/p/search/%EC%9D%B4%EB%A7%A4%EC%B4%8C%EC%82%BC%EC%84%B1%EC%95%84%ED%8C%8C%ED%8A%B8" target="_blank" rel="noopener">네이버 지도에서 위치 보기 ↗</a></div>
+              <div class="map-slot" data-lat="37.401630" data-lng="127.126973" data-q="이매삼성"><span class="map-load">펼칠 때 지도를 불러옵니다</span></div>
+            </div>
           </div>
         </details>
       </td>
@@ -685,6 +732,10 @@
                   <a class="btn ghost" href="https://new.land.naver.com/complexes/2510" target="_blank" rel="noopener">매물 목록 보기</a>
                 </div>
               </div>
+            </div>
+            <div class="map-box">
+              <div class="map-head"><span class="ttl"><span class="bar"></span>단지 위치 (대략)</span><a class="map-link" href="https://map.naver.com/p/search/%EC%9D%B4%EB%A7%A4%EC%B4%8C%EC%82%BC%ED%99%98%EC%95%84%ED%8C%8C%ED%8A%B8" target="_blank" rel="noopener">네이버 지도에서 위치 보기 ↗</a></div>
+              <div class="map-slot" data-lat="37.404204" data-lng="127.126892" data-q="이매삼환"><span class="map-load">펼칠 때 지도를 불러옵니다</span></div>
             </div>
           </div>
         </details>
@@ -747,6 +798,10 @@
                 </div>
               </div>
             </div>
+            <div class="map-box">
+              <div class="map-head"><span class="ttl"><span class="bar"></span>단지 위치 (대략)</span><a class="map-link" href="https://map.naver.com/p/search/%EC%9D%B4%EB%A7%A4%EC%B4%8C%EC%82%BC%ED%99%98%EC%95%84%ED%8C%8C%ED%8A%B8" target="_blank" rel="noopener">네이버 지도에서 위치 보기 ↗</a></div>
+              <div class="map-slot" data-lat="37.404204" data-lng="127.126892" data-q="이매삼환"><span class="map-load">펼칠 때 지도를 불러옵니다</span></div>
+            </div>
           </div>
         </details>
       </td>
@@ -799,6 +854,10 @@
                   <a class="btn" href="https://new.land.naver.com/complexes/2445" target="_blank" rel="noopener">네이버 부동산 단지 열기 ↗</a>
                 </div>
               </div>
+            </div>
+            <div class="map-box">
+              <div class="map-head"><span class="ttl"><span class="bar"></span>단지 위치 (대략)</span><a class="map-link" href="https://map.naver.com/p/search/%EC%9D%B4%EB%A7%A4%EC%B4%8C1%EB%8B%A8%EC%A7%80%EA%B8%88%EA%B0%95%EC%95%84%ED%8C%8C%ED%8A%B8" target="_blank" rel="noopener">네이버 지도에서 위치 보기 ↗</a></div>
+              <div class="map-slot" data-lat="37.390266" data-lng="127.123932" data-q="이매금강"><span class="map-load">펼칠 때 지도를 불러옵니다</span></div>
             </div>
           </div>
         </details>
@@ -860,6 +919,10 @@
                 </div>
               </div>
             </div>
+            <div class="map-box">
+              <div class="map-head"><span class="ttl"><span class="bar"></span>단지 위치 (대략)</span><a class="map-link" href="https://map.naver.com/p/search/%EC%9D%B4%EB%A7%A4%EC%B4%8C1%EB%8B%A8%EC%A7%80%EA%B8%88%EA%B0%95%EC%95%84%ED%8C%8C%ED%8A%B8" target="_blank" rel="noopener">네이버 지도에서 위치 보기 ↗</a></div>
+              <div class="map-slot" data-lat="37.390266" data-lng="127.123932" data-q="이매금강"><span class="map-load">펼칠 때 지도를 불러옵니다</span></div>
+            </div>
           </div>
         </details>
       </td>
@@ -919,6 +982,10 @@
                   <a class="btn" href="https://new.land.naver.com/complexes/2445" target="_blank" rel="noopener">네이버 부동산 단지 열기 ↗</a>
                 </div>
               </div>
+            </div>
+            <div class="map-box">
+              <div class="map-head"><span class="ttl"><span class="bar"></span>단지 위치 (대략)</span><a class="map-link" href="https://map.naver.com/p/search/%EC%9D%B4%EB%A7%A4%EC%B4%8C1%EB%8B%A8%EC%A7%80%EA%B8%88%EA%B0%95%EC%95%84%ED%8C%8C%ED%8A%B8" target="_blank" rel="noopener">네이버 지도에서 위치 보기 ↗</a></div>
+              <div class="map-slot" data-lat="37.390266" data-lng="127.123932" data-q="이매금강"><span class="map-load">펼칠 때 지도를 불러옵니다</span></div>
             </div>
           </div>
         </details>
@@ -980,6 +1047,10 @@
                 </div>
               </div>
             </div>
+            <div class="map-box">
+              <div class="map-head"><span class="ttl"><span class="bar"></span>단지 위치 (대략)</span><a class="map-link" href="https://map.naver.com/p/search/%EC%9D%B4%EB%A7%A4%EC%B4%8C6%EB%8B%A8%EC%A7%80%EC%B2%AD%EA%B5%AC%EC%95%84%ED%8C%8C%ED%8A%B8" target="_blank" rel="noopener">네이버 지도에서 위치 보기 ↗</a></div>
+              <div class="map-slot" data-lat="37.392371" data-lng="127.126985" data-q="이매청구"><span class="map-load">펼칠 때 지도를 불러옵니다</span></div>
+            </div>
           </div>
         </details>
       </td>
@@ -1040,6 +1111,10 @@
                 </div>
               </div>
             </div>
+            <div class="map-box">
+              <div class="map-head"><span class="ttl"><span class="bar"></span>단지 위치 (대략)</span><a class="map-link" href="https://map.naver.com/p/search/%EC%9D%B4%EB%A7%A4%EC%B4%8C6%EB%8B%A8%EC%A7%80%EC%B2%AD%EA%B5%AC%EC%95%84%ED%8C%8C%ED%8A%B8" target="_blank" rel="noopener">네이버 지도에서 위치 보기 ↗</a></div>
+              <div class="map-slot" data-lat="37.392371" data-lng="127.126985" data-q="이매청구"><span class="map-load">펼칠 때 지도를 불러옵니다</span></div>
+            </div>
           </div>
         </details>
       </td>
@@ -1078,6 +1153,10 @@
                   <a class="btn" href="https://new.land.naver.com/complexes/2555" target="_blank" rel="noopener">네이버 부동산 단지 열기 ↗</a>
                 </div>
               </div>
+            </div>
+            <div class="map-box">
+              <div class="map-head"><span class="ttl"><span class="bar"></span>단지 위치 (대략)</span><a class="map-link" href="https://map.naver.com/p/search/%EC%9D%B4%EB%A7%A4%EC%B4%8C6%EB%8B%A8%EC%A7%80%EC%B2%AD%EA%B5%AC%EC%95%84%ED%8C%8C%ED%8A%B8" target="_blank" rel="noopener">네이버 지도에서 위치 보기 ↗</a></div>
+              <div class="map-slot" data-lat="37.392371" data-lng="127.126985" data-q="이매청구"><span class="map-load">펼칠 때 지도를 불러옵니다</span></div>
             </div>
           </div>
         </details>
@@ -1139,6 +1218,10 @@
                 </div>
               </div>
             </div>
+            <div class="map-box">
+              <div class="map-head"><span class="ttl"><span class="bar"></span>단지 위치 (대략)</span><a class="map-link" href="https://map.naver.com/p/search/%EC%9D%B4%EB%A7%A4%EC%B4%8C6%EB%8B%A8%EC%A7%80%EC%B2%AD%EA%B5%AC%EC%95%84%ED%8C%8C%ED%8A%B8" target="_blank" rel="noopener">네이버 지도에서 위치 보기 ↗</a></div>
+              <div class="map-slot" data-lat="37.392371" data-lng="127.126985" data-q="이매청구"><span class="map-load">펼칠 때 지도를 불러옵니다</span></div>
+            </div>
           </div>
         </details>
       </td>
@@ -1198,6 +1281,10 @@
                   <a class="btn" href="https://new.land.naver.com/complexes/2537" target="_blank" rel="noopener">네이버 부동산 단지 열기 ↗</a>
                 </div>
               </div>
+            </div>
+            <div class="map-box">
+              <div class="map-head"><span class="ttl"><span class="bar"></span>단지 위치 (대략)</span><a class="map-link" href="https://map.naver.com/p/search/%EC%9D%B4%EB%A7%A4%EC%B4%8C8%EB%8B%A8%EC%A7%80%EC%A7%84%ED%9D%A5%EC%95%84%ED%8C%8C%ED%8A%B8" target="_blank" rel="noopener">네이버 지도에서 위치 보기 ↗</a></div>
+              <div class="map-slot" data-lat="37.395997" data-lng="127.126955" data-q="이매진흥"><span class="map-load">펼칠 때 지도를 불러옵니다</span></div>
             </div>
           </div>
         </details>
@@ -1259,6 +1346,10 @@
                 </div>
               </div>
             </div>
+            <div class="map-box">
+              <div class="map-head"><span class="ttl"><span class="bar"></span>단지 위치 (대략)</span><a class="map-link" href="https://map.naver.com/p/search/%EC%9D%B4%EB%A7%A4%EC%B4%8C8%EB%8B%A8%EC%A7%80%EC%A7%84%ED%9D%A5%EC%95%84%ED%8C%8C%ED%8A%B8" target="_blank" rel="noopener">네이버 지도에서 위치 보기 ↗</a></div>
+              <div class="map-slot" data-lat="37.395997" data-lng="127.126955" data-q="이매진흥"><span class="map-load">펼칠 때 지도를 불러옵니다</span></div>
+            </div>
           </div>
         </details>
       </td>
@@ -1311,6 +1402,10 @@
                   <a class="btn" href="https://new.land.naver.com/complexes/2537" target="_blank" rel="noopener">네이버 부동산 단지 열기 ↗</a>
                 </div>
               </div>
+            </div>
+            <div class="map-box">
+              <div class="map-head"><span class="ttl"><span class="bar"></span>단지 위치 (대략)</span><a class="map-link" href="https://map.naver.com/p/search/%EC%9D%B4%EB%A7%A4%EC%B4%8C8%EB%8B%A8%EC%A7%80%EC%A7%84%ED%9D%A5%EC%95%84%ED%8C%8C%ED%8A%B8" target="_blank" rel="noopener">네이버 지도에서 위치 보기 ↗</a></div>
+              <div class="map-slot" data-lat="37.395997" data-lng="127.126955" data-q="이매진흥"><span class="map-load">펼칠 때 지도를 불러옵니다</span></div>
             </div>
           </div>
         </details>
@@ -1372,6 +1467,10 @@
                 </div>
               </div>
             </div>
+            <div class="map-box">
+              <div class="map-head"><span class="ttl"><span class="bar"></span>단지 위치 (대략)</span><a class="map-link" href="https://map.naver.com/p/search/%EC%95%84%EB%A6%84%EB%A7%88%EC%9D%841%EB%8B%A8%EC%A7%80%EA%B1%B4%EC%98%81%EC%95%84%ED%8C%8C%ED%8A%B8" target="_blank" rel="noopener">네이버 지도에서 위치 보기 ↗</a></div>
+              <div class="map-slot" data-lat="37.404380" data-lng="127.122396" data-q="아름1단지건영"><span class="map-load">펼칠 때 지도를 불러옵니다</span></div>
+            </div>
           </div>
         </details>
       </td>
@@ -1417,6 +1516,10 @@
                   <a class="btn" href="https://new.land.naver.com/complexes/1525" target="_blank" rel="noopener">네이버 부동산 단지 열기 ↗</a>
                 </div>
               </div>
+            </div>
+            <div class="map-box">
+              <div class="map-head"><span class="ttl"><span class="bar"></span>단지 위치 (대략)</span><a class="map-link" href="https://map.naver.com/p/search/%EC%95%84%EB%A6%84%EB%A7%88%EC%9D%845%EB%8B%A8%EC%A7%80%ED%92%8D%EB%A6%BC%EC%95%84%ED%8C%8C%ED%8A%B8" target="_blank" rel="noopener">네이버 지도에서 위치 보기 ↗</a></div>
+              <div class="map-slot" data-lat="37.396435" data-lng="127.121729" data-q="아름5단지풍림"><span class="map-load">펼칠 때 지도를 불러옵니다</span></div>
             </div>
           </div>
         </details>
@@ -1478,6 +1581,10 @@
                 </div>
               </div>
             </div>
+            <div class="map-box">
+              <div class="map-head"><span class="ttl"><span class="bar"></span>단지 위치 (대략)</span><a class="map-link" href="https://map.naver.com/p/search/%EC%95%84%EB%A6%84%EB%A7%88%EC%9D%845%EB%8B%A8%EC%A7%80%ED%92%8D%EB%A6%BC%EC%95%84%ED%8C%8C%ED%8A%B8" target="_blank" rel="noopener">네이버 지도에서 위치 보기 ↗</a></div>
+              <div class="map-slot" data-lat="37.396435" data-lng="127.121729" data-q="아름5단지풍림"><span class="map-load">펼칠 때 지도를 불러옵니다</span></div>
+            </div>
           </div>
         </details>
       </td>
@@ -1538,471 +1645,9 @@
                 </div>
               </div>
             </div>
-          </div>
-        </details>
-      </td>
-    </tr>
-<tr class="row" data-rg="bundang-seongnam" id="row-43">
-      <td class="region">분당<br>삼평</td>
-      <td class="age">18년<span class="hh-sub">850세대</span></td>
-      <td class="name">봇들9단지금호어울림 <span class="py py-l">38평</span><div class="meta-tags"><span class="stn stn-seongnam">성남역 도보 7분</span></div><span class="ty">아파트 · 14개동 · 127.1 / 101㎡</span></td>
-      <td class="price min">29억 4,000 <span class="flr">중/25층</span></td>
-      <td class="price avg">30억 8,600</td>
-      <td class="deals3"><div class="dline"><b>28억 3,000</b> <span class="dmeta">26.06.19·20층</span></div><div class="dline"><b>28억</b> <span class="dmeta">26.01.09·12층</span></div><div class="dline"><b>25억 4,000</b> <span class="dmeta">25.10.01·4층</span></div></td>
-      <td class="gap up">+3.9%</td>
-      <td class="hh n">7건</td>
-      </tr>
-<tr class="static-det" data-rg="bundang-seongnam">
-      <td colspan="8">
-        <details class="det-acc">
-          <summary>최저 매물 · 실거래 상세 보기 (봇들9단지금호어울림 38평)</summary>
-          <div class="panel" style="display:block; padding:12px 14px 16px;">
-            
-            <div class="grid2" style="margin-top:0">
-              <div class="box">
-                <h4><span class="bar"></span>최저가 매물 TOP 3</h4>
-                <div class="deal">
-              <div class="rank ">1</div>
-              <div class="body">
-                <div class="t1"><span class="p">29억 4,000</span> <span class="loc">910동 · 중/25층 · 남향</span></div>
-                <div class="feat">주인거주·전망좋고 채광좋음·판상형구조좋고 관리잘된집</div>
-                <div class="meta"><span>현대위버포레힐스테이트공인중개사사무소</span><span>확인매물 26.11.26.</span></div>
-              </div>
-            </div><div class="deal">
-              <div class="rank g">2</div>
-              <div class="body">
-                <div class="t1"><span class="p">29억 5,000</span> <span class="loc">910동 · 15/25층 · 남서향</span></div>
-                <div class="feat">풀인테리어 확장·시스템에어컨·탁트인 운중천뷰·27.3.26 협의가능</div>
-                <div class="meta"><span>엘리트공인중개사사무소</span><span>확인매물 26.12.03.</span></div>
-              </div>
-            </div><div class="deal">
-              <div class="rank g">3</div>
-              <div class="body">
-                <div class="t1"><span class="p">29억 5,000</span> <span class="loc">911동 · 중/24층 · 남향</span></div>
-                <div class="feat">방세개·화장실두개·중층</div>
-                <div class="meta"><span>중개사2곳(집주인)</span><span>확인매물 26.12.02.</span></div>
-              </div>
-            </div>
-              </div>
-              <div class="box">
-                <h4><span class="bar"></span>실거래 · 시세</h4>
-                <div class="rrow"><span class="k">최근 실거래</span><span class="v">28억 3,000 (2026.06.19, 20층)</span></div>
-                <div class="rrow"><span class="k">최근 3건</span><span class="v">2026.06.19 · 28억 3,000 · 20층</span></div><div class="rrow"><span class="k">&nbsp;</span><span class="v">2026.01.09 · 28억 · 12층</span></div><div class="rrow"><span class="k">&nbsp;</span><span class="v">2025.10.01 · 25억 4,000 · 4층</span></div>
-                <div class="rrow"><span class="k">한국부동산원 시세</span><span class="v">26억 7,000~28억 3,000</span></div>
-                <div class="rrow"><span class="k">전세가율</span><span class="v">41~43%</span></div>
-                <div class="rrow"><span class="k">매물 수 / 단지 세대수</span><span class="v">7건 / 850세대</span></div>
-                <div class="rrow"><span class="k">공급 / 전용</span><span class="v">127.1㎡ / 101㎡</span></div>
-                <div class="rrow"><span class="k">사용승인일</span><span class="v">2009.07.10 (18년차)</span></div>
-                <div class="actions">
-                  <a class="btn" href="https://new.land.naver.com/complexes/27341" target="_blank" rel="noopener">네이버 부동산 단지 열기 ↗</a>
-                </div>
-              </div>
-            </div>
-          </div>
-        </details>
-      </td>
-    </tr>
-<tr class="row" data-rg="bundang-seongnam" id="row-44">
-      <td class="region">분당<br>삼평</td>
-      <td class="age">18년<span class="hh-sub">585세대</span></td>
-      <td class="name">봇들7단지엔파트 <span class="py py-l">32평</span><div class="meta-tags"><span class="stn stn-seongnam">성남역 도보 13분</span></div><span class="ty">아파트 · 11개동 · 107.42 / 84㎡</span></td>
-      <td class="price min">27억 8,000 <span class="flr warn-flr">저/14층</span></td>
-      <td class="price avg">28억 4,000</td>
-      <td class="deals3"><div class="dline"><b>28억 5,000</b> <span class="dmeta">26.09.01·11층</span></div><div class="dline"><b>25억 2,000</b> <span class="dmeta">26.06.03·3층</span></div><div class="dline"><b>27억 5,000</b> <span class="dmeta">26.05.13·5층</span></div></td>
-      <td class="gap down">-2.5%</td>
-      <td class="hh n">7건</td>
-      </tr>
-<tr class="static-det" data-rg="bundang-seongnam">
-      <td colspan="8">
-        <details class="det-acc">
-          <summary>최저 매물 · 실거래 상세 보기 (봇들7단지엔파트 32평)</summary>
-          <div class="panel" style="display:block; padding:12px 14px 16px;">
-            <div class="warn">107㎡(32평)형은 107A·107B 두 타입을 합산했습니다.</div>
-            <div class="grid2" style="margin-top:10px">
-              <div class="box">
-                <h4><span class="bar"></span>최저가 매물 TOP 3</h4>
-                <div class="deal">
-              <div class="rank ">1</div>
-              <div class="body">
-                <div class="t1"><span class="p">27억 8,000</span> <span class="loc">711동 · 저/14층 · 남향</span></div>
-                <div class="feat">방세개·화장실두개·세대당1.5대</div>
-                <div class="meta"><span>중개사2곳(집주인)</span><span>확인매물 26.12.01.</span></div>
-              </div>
-            </div><div class="deal">
-              <div class="rank g">2</div>
-              <div class="body">
-                <div class="t1"><span class="p">28억</span> <span class="loc">707동 · 저/12층 · 남향</span></div>
-                <div class="feat">밝고환한집·인테리어됨·판교역 현대백화점 도보5분</div>
-                <div class="meta"><span>참조은공인중개사사무소</span><span>확인매물 26.11.27.</span></div>
-              </div>
-            </div><div class="deal">
-              <div class="rank g">3</div>
-              <div class="body">
-                <div class="t1"><span class="p">28억</span> <span class="loc">711동 · 중/14층 · 남향</span></div>
-                <div class="feat">금토천전망·채광굿·깨끗</div>
-                <div class="meta"><span>동양(7단지)공인중개사사무소</span><span>확인매물 26.12.03.</span></div>
-              </div>
-            </div>
-              </div>
-              <div class="box">
-                <h4><span class="bar"></span>실거래 · 시세</h4>
-                <div class="rrow"><span class="k">최근 실거래</span><span class="v">28억 5,000 (2026.09.01, 11층)</span></div>
-                <div class="rrow"><span class="k">최근 3건</span><span class="v">2026.09.01 · 28억 5,000 · 11층</span></div><div class="rrow"><span class="k">&nbsp;</span><span class="v">2026.06.03 · 25억 2,000 · 3층</span></div><div class="rrow"><span class="k">&nbsp;</span><span class="v">2026.05.13 · 27억 5,000 · 5층</span></div>
-                <div class="rrow"><span class="k">한국부동산원 시세</span><span class="v">25억 5,000~28억</span></div>
-                <div class="rrow"><span class="k">전세가율</span><span class="v">41~42%</span></div>
-                <div class="rrow"><span class="k">매물 수 / 단지 세대수</span><span class="v">7건 / 585세대</span></div>
-                <div class="rrow"><span class="k">공급 / 전용</span><span class="v">107.42㎡ / 84㎡</span></div>
-                <div class="rrow"><span class="k">사용승인일</span><span class="v">2009.07.15 (18년차)</span></div>
-                <div class="actions">
-                  <a class="btn" href="https://new.land.naver.com/complexes/27570" target="_blank" rel="noopener">네이버 부동산 단지 열기 ↗</a>
-                </div>
-              </div>
-            </div>
-          </div>
-        </details>
-      </td>
-    </tr>
-<tr class="row" data-rg="bundang-seongnam" id="row-45">
-      <td class="region">분당<br>삼평</td>
-      <td class="age">18년<span class="hh-sub">748세대</span></td>
-      <td class="name">봇들4단지 <span class="py py-s">24평</span><div class="meta-tags"><span class="stn stn-seongnam">성남역 도보 20분</span></div><span class="ty">아파트 · 12개동 · 79.34 / 59.84㎡</span></td>
-      <td class="price min">18억 9,000 <span class="flr warn-flr">4/16층</span></td>
-      <td class="price avg">19억 6,100</td>
-      <td class="deals3"><div class="dline"><b>18억 8,000</b> <span class="dmeta">26.07.09·10층</span></div><div class="dline"><b>19억 4,000</b> <span class="dmeta">26.06.29·7층</span></div><div class="dline"><b>16억 7,000</b> <span class="dmeta">26.04.08·1층</span></div></td>
-      <td class="gap up">+0.5%</td>
-      <td class="hh n">9건</td>
-      </tr>
-<tr class="static-det" data-rg="bundang-seongnam">
-      <td colspan="8">
-        <details class="det-acc">
-          <summary>최저 매물 · 실거래 상세 보기 (봇들4단지 24평)</summary>
-          <div class="panel" style="display:block; padding:12px 14px 16px;">
-            
-            <div class="grid2" style="margin-top:0">
-              <div class="box">
-                <h4><span class="bar"></span>최저가 매물 TOP 3</h4>
-                <div class="deal">
-              <div class="rank ">1</div>
-              <div class="body">
-                <div class="t1"><span class="p">18억 9,000</span> <span class="loc">411동 · 4/16층 · 남향</span></div>
-                <div class="feat">급매·방세개·화장실두개</div>
-                <div class="meta"><span>중개사8곳</span><span>확인매물 26.12.03.</span></div>
-              </div>
-            </div><div class="deal">
-              <div class="rank g">2</div>
-              <div class="body">
-                <div class="t1"><span class="p">19억 3,000~20억 5,000</span> <span class="loc">409동 · 4/15층 · 남향</span></div>
-                <div class="feat">방세개·화장실두개·세대당1대</div>
-                <div class="meta"><span>중개사16곳(집주인)</span><span>확인매물 26.12.03.</span></div>
-              </div>
-            </div><div class="deal">
-              <div class="rank g">3</div>
-              <div class="body">
-                <div class="t1"><span class="p">19억 5,000</span> <span class="loc">401동 · 고/17층 · 남향</span></div>
-                <div class="feat">고층·방세개·화장실두개</div>
-                <div class="meta"><span>중개사3곳</span><span>확인매물 26.12.02.</span></div>
-              </div>
-            </div>
-              </div>
-              <div class="box">
-                <h4><span class="bar"></span>실거래 · 시세</h4>
-                <div class="rrow"><span class="k">최근 실거래</span><span class="v">18억 8,000 (2026.07.09, 10층)</span></div>
-                <div class="rrow"><span class="k">최근 3건</span><span class="v">2026.07.09 · 18억 8,000 · 10층</span></div><div class="rrow"><span class="k">&nbsp;</span><span class="v">2026.06.29 · 19억 4,000 · 7층</span></div><div class="rrow"><span class="k">&nbsp;</span><span class="v">2026.04.08 · 16억 7,000 · 1층</span></div>
-                <div class="rrow"><span class="k">한국부동산원 시세</span><span class="v">17억 5,000~19억</span></div>
-                <div class="rrow"><span class="k">전세가율</span><span class="v">37%</span></div>
-                <div class="rrow"><span class="k">매물 수 / 단지 세대수</span><span class="v">9건 / 748세대</span></div>
-                <div class="rrow"><span class="k">공급 / 전용</span><span class="v">79.34㎡ / 59.84㎡</span></div>
-                <div class="rrow"><span class="k">사용승인일</span><span class="v">2009.07.20 (18년차)</span></div>
-                <div class="actions">
-                  <a class="btn" href="https://new.land.naver.com/complexes/27371" target="_blank" rel="noopener">네이버 부동산 단지 열기 ↗</a>
-                </div>
-              </div>
-            </div>
-          </div>
-        </details>
-      </td>
-    </tr>
-<tr class="row" data-rg="bundang-seongnam" id="row-46">
-      <td class="region">분당<br>삼평</td>
-      <td class="age">18년<span class="hh-sub">748세대</span></td>
-      <td class="name">봇들4단지 <span class="py py-m">29평</span><div class="meta-tags"><span class="stn stn-seongnam">성남역 도보 20분</span></div><span class="ty">아파트 · 12개동 · 98 / 74.45㎡</span></td>
-      <td class="price min">21억 5,000 <span class="flr warn-flr">고/17층</span></td>
-      <td class="price avg">22억</td>
-      <td class="deals3"><div class="dline"><b>21억 7,000</b> <span class="dmeta">26.07.31·10층</span></div><div class="dline"><b>20억 9,000</b> <span class="dmeta">26.06.20·9층</span></div><div class="dline"><b>20억 3,000</b> <span class="dmeta">26.04.23·14층</span></div></td>
-      <td class="gap down">-0.9%</td>
-      <td class="hh n">13건</td>
-      </tr>
-<tr class="static-det" data-rg="bundang-seongnam">
-      <td colspan="8">
-        <details class="det-acc">
-          <summary>최저 매물 · 실거래 상세 보기 (봇들4단지 29평)</summary>
-          <div class="panel" style="display:block; padding:12px 14px 16px;">
-            <div class="warn">98·99㎡(29평)형은 98B·99C 두 타입을 합산했습니다.</div>
-            <div class="grid2" style="margin-top:10px">
-              <div class="box">
-                <h4><span class="bar"></span>최저가 매물 TOP 3</h4>
-                <div class="deal">
-              <div class="rank ">1</div>
-              <div class="body">
-                <div class="t1"><span class="p">21억 5,000</span> <span class="loc">408동 · 고/17층 · 남향</span></div>
-                <div class="feat">고층·화장실두개·방세개</div>
-                <div class="meta"><span>중개사4곳</span><span>확인매물 26.12.01.</span></div>
-              </div>
-            </div><div class="deal">
-              <div class="rank g">2</div>
-              <div class="body">
-                <div class="t1"><span class="p">21억 8,000</span> <span class="loc">408동 · 8/17층 · 남향</span></div>
-                <div class="feat">방세개·화장실두개·중층</div>
-                <div class="meta"><span>중개사21곳(집주인)</span><span>확인매물 26.12.03.</span></div>
-              </div>
-            </div><div class="deal">
-              <div class="rank g">3</div>
-              <div class="body">
-                <div class="t1"><span class="p">21억 8,000</span> <span class="loc">402동 · 10/17층 · 남향</span></div>
-                <div class="feat">화장실두개·방세개·중층</div>
-                <div class="meta"><span>중개사8곳(집주인)</span><span>확인매물 26.12.01.</span></div>
-              </div>
-            </div>
-              </div>
-              <div class="box">
-                <h4><span class="bar"></span>실거래 · 시세</h4>
-                <div class="rrow"><span class="k">최근 실거래</span><span class="v">21억 7,000 (2026.07.31, 10층)</span></div>
-                <div class="rrow"><span class="k">최근 3건</span><span class="v">2026.07.31 · 21억 7,000 · 10층</span></div><div class="rrow"><span class="k">&nbsp;</span><span class="v">2026.06.20 · 20억 9,000 · 9층</span></div><div class="rrow"><span class="k">&nbsp;</span><span class="v">2026.04.23 · 20억 3,000 · 14층</span></div>
-                <div class="rrow"><span class="k">한국부동산원 시세</span><span class="v">18억 8,000~21억 5,000</span></div>
-                <div class="rrow"><span class="k">전세가율</span><span class="v">37~38%</span></div>
-                <div class="rrow"><span class="k">매물 수 / 단지 세대수</span><span class="v">13건 / 748세대</span></div>
-                <div class="rrow"><span class="k">공급 / 전용</span><span class="v">98㎡ / 74.45㎡</span></div>
-                <div class="rrow"><span class="k">사용승인일</span><span class="v">2009.07.20 (18년차)</span></div>
-                <div class="actions">
-                  <a class="btn" href="https://new.land.naver.com/complexes/27371" target="_blank" rel="noopener">네이버 부동산 단지 열기 ↗</a>
-                </div>
-              </div>
-            </div>
-          </div>
-        </details>
-      </td>
-    </tr>
-<tr class="row" data-rg="bundang-seongnam" id="row-47">
-      <td class="region">분당<br>삼평</td>
-      <td class="age">18년<span class="hh-sub">748세대</span></td>
-      <td class="name">봇들4단지 <span class="py py-l">34평</span><div class="meta-tags"><span class="stn stn-seongnam">성남역 도보 20분</span></div><span class="ty">아파트 · 12개동 · 112 / 84㎡</span></td>
-      <td class="price min">21억 8,000 <span class="flr warn-flr">중/18층</span></td>
-      <td class="price avg">22억 7,500</td>
-      <td class="deals3"><div class="dline"><b>21억 9,000</b> <span class="dmeta">26.07.28·15층</span></div><div class="dline"><b>18억</b> <span class="out">이상거래</span> <span class="dmeta">26.02.06·2층</span></div><div class="dline"><b>19억</b> <span class="dmeta">25.10.13·10층</span></div></td>
-      <td class="gap down">-0.5%</td>
-      <td class="hh n">12건</td>
-      </tr>
-<tr class="static-det" data-rg="bundang-seongnam">
-      <td colspan="8">
-        <details class="det-acc">
-          <summary>최저 매물 · 실거래 상세 보기 (봇들4단지 34평)</summary>
-          <div class="panel" style="display:block; padding:12px 14px 16px;">
-            <div class="warn">112㎡(34평)형은 112A·112B·112E 세 타입을 합산했습니다.</div>
-            <div class="grid2" style="margin-top:10px">
-              <div class="box">
-                <h4><span class="bar"></span>최저가 매물 TOP 3</h4>
-                <div class="deal">
-              <div class="rank ">1</div>
-              <div class="body">
-                <div class="t1"><span class="p">21억 8,000</span> <span class="loc">406동 · 중/18층 · 남향</span></div>
-                <div class="feat">화장실두개·방세개·중층</div>
-                <div class="meta"><span>중개사4곳</span><span>확인매물 26.11.19.</span></div>
-              </div>
-            </div><div class="deal">
-              <div class="rank g">2</div>
-              <div class="body">
-                <div class="t1"><span class="p">21억 8,000</span> <span class="loc">408동 · 중/17층 · 남동향</span></div>
-                <div class="feat">공원뷰·앞트인전망·관리깔끔</div>
-                <div class="meta"><span>판교스마트공인중개사사무소</span><span>확인매물 26.11.13.</span></div>
-              </div>
-            </div><div class="deal">
-              <div class="rank g">3</div>
-              <div class="body">
-                <div class="t1"><span class="p">22억</span> <span class="loc">403동 · 4/18층 · 남향</span></div>
-                <div class="feat">밝은정남향·트인뷰·드레스룸·수납풍부</div>
-                <div class="meta"><span>판교이지공인중개사사무소</span><span>확인매물 26.12.01.</span></div>
-              </div>
-            </div>
-              </div>
-              <div class="box">
-                <h4><span class="bar"></span>실거래 · 시세</h4>
-                <div class="rrow"><span class="k">최근 실거래</span><span class="v">21억 9,000 (2026.07.28, 15층)</span></div>
-                <div class="rrow"><span class="k">최근 3건</span><span class="v">2026.07.28 · 21억 9,000 · 15층</span></div><div class="rrow"><span class="k">&nbsp;</span><span class="v">2026.02.06 · 18억 <span class="out">이상거래</span> · 2층</span></div><div class="rrow"><span class="k">&nbsp;</span><span class="v">2025.10.13 · 19억 · 10층</span></div>
-                <div class="rrow"><span class="k">한국부동산원 시세</span><span class="v">19억~21억 8,000</span></div>
-                <div class="rrow"><span class="k">전세가율</span><span class="v">38~40%</span></div>
-                <div class="rrow"><span class="k">매물 수 / 단지 세대수</span><span class="v">12건 / 748세대</span></div>
-                <div class="rrow"><span class="k">공급 / 전용</span><span class="v">112㎡ / 84㎡</span></div>
-                <div class="rrow"><span class="k">사용승인일</span><span class="v">2009.07.20 (18년차)</span></div>
-                <div class="actions">
-                  <a class="btn" href="https://new.land.naver.com/complexes/27371" target="_blank" rel="noopener">네이버 부동산 단지 열기 ↗</a>
-                </div>
-              </div>
-            </div>
-          </div>
-        </details>
-      </td>
-    </tr>
-<tr class="row" data-rg="bundang-seongnam" id="row-48">
-      <td class="region">분당<br>삼평</td>
-      <td class="age">18년<span class="hh-sub">870세대</span></td>
-      <td class="name">봇들3단지 <span class="py py-s">24평</span><div class="meta-tags"><span class="stn stn-seongnam">성남역 도보 22분</span></div><span class="ty">아파트 · 12개동 · 80.68 / 59.84㎡</span></td>
-      <td class="price min">19억 2,000 <span class="flr warn-flr">저/18층</span></td>
-      <td class="price avg">—</td>
-      <td class="deals3"><div class="dline"><b>20억 2,000</b> <span class="dmeta">26.11.21·5층</span></div><div class="dline"><b>19억 9,400</b> <span class="dmeta">26.11.13·7층</span></div><div class="dline"><b>19억 9,500</b> <span class="dmeta">26.10.31·10층</span></div></td>
-      <td class="gap down">-5.0%</td>
-      <td class="hh n">20+</td>
-      </tr>
-<tr class="static-det" data-rg="bundang-seongnam">
-      <td colspan="8">
-        <details class="det-acc">
-          <summary>최저 매물 · 실거래 상세 보기 (봇들3단지 24평)</summary>
-          <div class="panel" style="display:block; padding:12px 14px 16px;">
-            <div class="warn">80㎡(24평)형은 네이버 목록이 20건 단위로만 표시돼 매물 수를 '20+'로, 평균 호가는 '—'로 두었습니다(확인분 최저 19억 2,000).</div>
-            <div class="grid2" style="margin-top:10px">
-              <div class="box">
-                <h4><span class="bar"></span>최저가 매물 TOP 3</h4>
-                <div class="deal">
-              <div class="rank ">1</div>
-              <div class="body">
-                <div class="t1"><span class="p">19억 2,000</span> <span class="loc">303동 · 저/18층 · 남향</span></div>
-                <div class="feat">로얄타입·수리·채광굿</div>
-                <div class="meta"><span>스마트공인중개사무소</span><span>확인매물 26.12.01.</span></div>
-              </div>
-            </div><div class="deal">
-              <div class="rank g">2</div>
-              <div class="body">
-                <div class="t1"><span class="p">19억 2,500</span> <span class="loc">303동 · 저/18층 · 남향</span></div>
-                <div class="feat">화장실두개·방세개·세대당1대</div>
-                <div class="meta"><span>중개사3곳</span><span>확인매물 26.12.02.</span></div>
-              </div>
-            </div><div class="deal">
-              <div class="rank g">3</div>
-              <div class="body">
-                <div class="t1"><span class="p">19억 6,000</span> <span class="loc">304동 · 3/18층 · 남향</span></div>
-                <div class="feat">화장실두개·방세개·세대당1대</div>
-                <div class="meta"><span>중개사5곳(집주인)</span><span>확인매물 26.12.01.</span></div>
-              </div>
-            </div>
-              </div>
-              <div class="box">
-                <h4><span class="bar"></span>실거래 · 시세</h4>
-                <div class="rrow"><span class="k">최근 실거래</span><span class="v">20억 2,000 (2026.11.21, 5층)</span></div>
-                <div class="rrow"><span class="k">최근 3건</span><span class="v">2026.11.21 · 20억 2,000 · 5층</span></div><div class="rrow"><span class="k">&nbsp;</span><span class="v">2026.11.13 · 19억 9,400 · 7층</span></div><div class="rrow"><span class="k">&nbsp;</span><span class="v">2026.10.31 · 19억 9,500 · 10층</span></div>
-                <div class="rrow"><span class="k">한국부동산원 시세</span><span class="v">18억 7,000~20억 4,000</span></div>
-                <div class="rrow"><span class="k">전세가율</span><span class="v">37~38%</span></div>
-                <div class="rrow"><span class="k">매물 수 / 단지 세대수</span><span class="v">20+ / 870세대</span></div>
-                <div class="rrow"><span class="k">공급 / 전용</span><span class="v">80.68㎡ / 59.84㎡</span></div>
-                <div class="rrow"><span class="k">사용승인일</span><span class="v">2009.07.28 (18년차)</span></div>
-                <div class="actions">
-                  <a class="btn" href="https://new.land.naver.com/complexes/100267" target="_blank" rel="noopener">네이버 부동산 단지 열기 ↗</a>
-                </div>
-              </div>
-            </div>
-          </div>
-        </details>
-      </td>
-    </tr>
-<tr class="row" data-rg="bundang-seongnam" id="row-49">
-      <td class="region">분당<br>삼평</td>
-      <td class="age">18년<span class="hh-sub">870세대</span></td>
-      <td class="name">봇들3단지 <span class="py py-l">30평</span><div class="meta-tags"><span class="stn stn-seongnam">성남역 도보 22분</span></div><span class="ty">아파트 · 12개동 · 100 / 74.45㎡</span></td>
-      <td class="price min">25억 5,000 <span class="flr warn-flr">중/18층</span></td>
-      <td class="price avg">25억 5,000</td>
-      <td class="deals3"><div class="dline"><b>18억</b> <span class="dmeta">25.09.03·12층</span></div><div class="dline"><b>17억 5,000</b> <span class="dmeta">25.09.12·1층</span></div><div class="dline"><b>16억 6,400</b> <span class="dmeta">25.08.14·15층</span></div></td>
-      <td class="gap up">+41.7%</td>
-      <td class="hh n">1건</td>
-      </tr>
-<tr class="static-det" data-rg="bundang-seongnam">
-      <td colspan="8">
-        <details class="det-acc">
-          <summary>최저 매물 · 실거래 상세 보기 (봇들3단지 30평)</summary>
-          <div class="panel" style="display:block; padding:12px 14px 16px;">
-            <div class="warn">100㎡(30평)형은 매물이 1건(25억 5,000)뿐이고 최근 실거래는 2025.09(18억)입니다. 호가가 실거래·시세(19억 3,000~21억 8,000)보다 17% 이상 높습니다.</div>
-            <div class="grid2" style="margin-top:10px">
-              <div class="box">
-                <h4><span class="bar"></span>최저가 매물 TOP 3</h4>
-                <div class="deal">
-              <div class="rank ">1</div>
-              <div class="body">
-                <div class="t1"><span class="p">25억 5,000</span> <span class="loc">310동 · 중/18층 · 남향</span></div>
-                <div class="feat">방세개·화장실두개·중층 (시세 대비 크게 높은 호가)</div>
-                <div class="meta"><span>중개사2곳(집주인)</span><span>확인매물 26.11.30.</span></div>
-              </div>
-            </div>
-              </div>
-              <div class="box">
-                <h4><span class="bar"></span>실거래 · 시세</h4>
-                <div class="rrow"><span class="k">최근 실거래</span><span class="v">18억 (2025.09.03, 12층)</span></div>
-                <div class="rrow"><span class="k">최근 3건</span><span class="v">2025.09.03 · 18억 · 12층</span></div><div class="rrow"><span class="k">&nbsp;</span><span class="v">2025.09.12 · 17억 5,000 · 1층</span></div><div class="rrow"><span class="k">&nbsp;</span><span class="v">2025.08.14 · 16억 6,400 · 15층</span></div>
-                <div class="rrow"><span class="k">한국부동산원 시세</span><span class="v">19억 3,000~21억 8,000</span></div>
-                <div class="rrow"><span class="k">전세가율</span><span class="v">36~37%</span></div>
-                <div class="rrow"><span class="k">매물 수 / 단지 세대수</span><span class="v">1건 / 870세대</span></div>
-                <div class="rrow"><span class="k">공급 / 전용</span><span class="v">100㎡ / 74.45㎡</span></div>
-                <div class="rrow"><span class="k">사용승인일</span><span class="v">2009.07.28 (18년차)</span></div>
-                <div class="actions">
-                  <a class="btn" href="https://new.land.naver.com/complexes/100267" target="_blank" rel="noopener">네이버 부동산 단지 열기 ↗</a>
-                </div>
-              </div>
-            </div>
-          </div>
-        </details>
-      </td>
-    </tr>
-<tr class="row" data-rg="bundang-seongnam" id="row-50">
-      <td class="region">분당<br>삼평</td>
-      <td class="age">18년<span class="hh-sub">870세대</span></td>
-      <td class="name">봇들3단지 <span class="py py-l">34평</span><div class="meta-tags"><span class="stn stn-seongnam">성남역 도보 22분</span></div><span class="ty">아파트 · 12개동 · 114.16 / 84㎡</span></td>
-      <td class="price min">23억 <span class="flr warn-flr">저/18층</span></td>
-      <td class="price avg">24억 1,700</td>
-      <td class="deals3"><div class="dline"><b>23억 5,000</b> <span class="dmeta">26.07.21·5층</span></div><div class="dline"><b>17억 5,000</b> <span class="out">이상거래</span> <span class="dmeta">25.06.20·7층</span></div><div class="dline"><b>17억 5,000</b> <span class="dmeta">25.06.17·10층</span></div></td>
-      <td class="gap down">-2.1%</td>
-      <td class="hh n">3건</td>
-      </tr>
-<tr class="static-det" data-rg="bundang-seongnam">
-      <td colspan="8">
-        <details class="det-acc">
-          <summary>최저 매물 · 실거래 상세 보기 (봇들3단지 34평)</summary>
-          <div class="panel" style="display:block; padding:12px 14px 16px;">
-            
-            <div class="grid2" style="margin-top:0">
-              <div class="box">
-                <h4><span class="bar"></span>최저가 매물 TOP 3</h4>
-                <div class="deal">
-              <div class="rank ">1</div>
-              <div class="body">
-                <div class="t1"><span class="p">23억</span> <span class="loc">310동 · 저/18층 · 남서향</span></div>
-                <div class="feat">방세개·화장실두개·세대당1대</div>
-                <div class="meta"><span>중개사15곳(집주인)</span><span>확인매물 26.12.02.</span></div>
-              </div>
-            </div><div class="deal">
-              <div class="rank g">2</div>
-              <div class="body">
-                <div class="t1"><span class="p">24억 5,000</span> <span class="loc">310동 · 고/18층 · 남향</span></div>
-                <div class="feat">방세개·화장실두개·고층</div>
-                <div class="meta"><span>중개사3곳(집주인)</span><span>확인매물 26.12.03.</span></div>
-              </div>
-            </div><div class="deal">
-              <div class="rank g">3</div>
-              <div class="body">
-                <div class="t1"><span class="p">25억</span> <span class="loc">309동 · 저/15층 · 남향</span></div>
-                <div class="feat">방세개·화장실두개·세대당1대</div>
-                <div class="meta"><span>중개사3곳(집주인)</span><span>확인매물 26.11.30.</span></div>
-              </div>
-            </div>
-              </div>
-              <div class="box">
-                <h4><span class="bar"></span>실거래 · 시세</h4>
-                <div class="rrow"><span class="k">최근 실거래</span><span class="v">23억 5,000 (2026.07.21, 5층)</span></div>
-                <div class="rrow"><span class="k">최근 3건</span><span class="v">2026.07.21 · 23억 5,000 · 5층</span></div><div class="rrow"><span class="k">&nbsp;</span><span class="v">2025.06.20 · 17억 5,000 <span class="out">이상거래</span> · 7층</span></div><div class="rrow"><span class="k">&nbsp;</span><span class="v">2025.06.17 · 17억 5,000 · 10층</span></div>
-                <div class="rrow"><span class="k">한국부동산원 시세</span><span class="v">20억 8,000~23억</span></div>
-                <div class="rrow"><span class="k">전세가율</span><span class="v">36%</span></div>
-                <div class="rrow"><span class="k">매물 수 / 단지 세대수</span><span class="v">3건 / 870세대</span></div>
-                <div class="rrow"><span class="k">공급 / 전용</span><span class="v">114.16㎡ / 84㎡</span></div>
-                <div class="rrow"><span class="k">사용승인일</span><span class="v">2009.07.28 (18년차)</span></div>
-                <div class="actions">
-                  <a class="btn" href="https://new.land.naver.com/complexes/100267" target="_blank" rel="noopener">네이버 부동산 단지 열기 ↗</a>
-                </div>
-              </div>
+            <div class="map-box">
+              <div class="map-head"><span class="ttl"><span class="bar"></span>단지 위치 (대략)</span><a class="map-link" href="https://map.naver.com/p/search/%EC%95%84%EB%A6%84%EB%A7%88%EC%9D%845%EB%8B%A8%EC%A7%80%ED%92%8D%EB%A6%BC%EC%95%84%ED%8C%8C%ED%8A%B8" target="_blank" rel="noopener">네이버 지도에서 위치 보기 ↗</a></div>
+              <div class="map-slot" data-lat="37.396435" data-lng="127.121729" data-q="아름5단지풍림"><span class="map-load">펼칠 때 지도를 불러옵니다</span></div>
             </div>
           </div>
         </details>
@@ -2065,6 +1710,10 @@
                 </div>
               </div>
             </div>
+            <div class="map-box">
+              <div class="map-head"><span class="ttl"><span class="bar"></span>단지 위치 (대략)</span><a class="map-link" href="https://map.naver.com/p/search/%EC%9E%A5%EB%AF%B8%EB%A7%88%EC%9D%841%EB%8B%A8%EC%A7%80%EB%8F%99%EB%B6%80%EC%95%84%ED%8C%8C%ED%8A%B8" target="_blank" rel="noopener">네이버 지도에서 위치 보기 ↗</a></div>
+              <div class="map-slot" data-lat="37.415480" data-lng="127.127507" data-q="장미1단지동부"><span class="map-load">펼칠 때 지도를 불러옵니다</span></div>
+            </div>
           </div>
         </details>
       </td>
@@ -2125,6 +1774,10 @@
                   <a class="btn ghost" href="https://new.land.naver.com/complexes/2198" target="_blank" rel="noopener">매물 목록 보기</a>
                 </div>
               </div>
+            </div>
+            <div class="map-box">
+              <div class="map-head"><span class="ttl"><span class="bar"></span>단지 위치 (대략)</span><a class="map-link" href="https://map.naver.com/p/search/%EC%9E%A5%EB%AF%B8%EB%A7%88%EC%9D%841%EB%8B%A8%EC%A7%80%EB%8F%99%EB%B6%80%EC%95%84%ED%8C%8C%ED%8A%B8" target="_blank" rel="noopener">네이버 지도에서 위치 보기 ↗</a></div>
+              <div class="map-slot" data-lat="37.415480" data-lng="127.127507" data-q="장미1단지동부"><span class="map-load">펼칠 때 지도를 불러옵니다</span></div>
             </div>
           </div>
         </details>
@@ -2187,6 +1840,10 @@
                 </div>
               </div>
             </div>
+            <div class="map-box">
+              <div class="map-head"><span class="ttl"><span class="bar"></span>단지 위치 (대략)</span><a class="map-link" href="https://map.naver.com/p/search/%EC%9E%A5%EB%AF%B8%EB%A7%88%EC%9D%841%EB%8B%A8%EC%A7%80%EB%8F%99%EB%B6%80%EC%95%84%ED%8C%8C%ED%8A%B8" target="_blank" rel="noopener">네이버 지도에서 위치 보기 ↗</a></div>
+              <div class="map-slot" data-lat="37.415480" data-lng="127.127507" data-q="장미1단지동부"><span class="map-load">펼칠 때 지도를 불러옵니다</span></div>
+            </div>
           </div>
         </details>
       </td>
@@ -2240,6 +1897,10 @@
                   <a class="btn ghost" href="https://new.land.naver.com/complexes/2217" target="_blank" rel="noopener">매물 목록 보기</a>
                 </div>
               </div>
+            </div>
+            <div class="map-box">
+              <div class="map-head"><span class="ttl"><span class="bar"></span>단지 위치 (대략)</span><a class="map-link" href="https://map.naver.com/p/search/%EC%9E%A5%EB%AF%B8%EB%A7%88%EC%9D%841%EB%8B%A8%EC%A7%80%EC%BD%94%EC%98%A4%EB%A1%B1%EC%95%84%ED%8C%8C%ED%8A%B8" target="_blank" rel="noopener">네이버 지도에서 위치 보기 ↗</a></div>
+              <div class="map-slot" data-lat="37.415426" data-lng="127.124417" data-q="장미1단지코오롱"><span class="map-load">펼칠 때 지도를 불러옵니다</span></div>
             </div>
           </div>
         </details>
@@ -2302,6 +1963,10 @@
                 </div>
               </div>
             </div>
+            <div class="map-box">
+              <div class="map-head"><span class="ttl"><span class="bar"></span>단지 위치 (대략)</span><a class="map-link" href="https://map.naver.com/p/search/%EC%9E%A5%EB%AF%B8%EB%A7%88%EC%9D%841%EB%8B%A8%EC%A7%80%EC%BD%94%EC%98%A4%EB%A1%B1%EC%95%84%ED%8C%8C%ED%8A%B8" target="_blank" rel="noopener">네이버 지도에서 위치 보기 ↗</a></div>
+              <div class="map-slot" data-lat="37.415426" data-lng="127.124417" data-q="장미1단지코오롱"><span class="map-load">펼칠 때 지도를 불러옵니다</span></div>
+            </div>
           </div>
         </details>
       </td>
@@ -2362,6 +2027,10 @@
                   <a class="btn ghost" href="https://new.land.naver.com/complexes/2217" target="_blank" rel="noopener">매물 목록 보기</a>
                 </div>
               </div>
+            </div>
+            <div class="map-box">
+              <div class="map-head"><span class="ttl"><span class="bar"></span>단지 위치 (대략)</span><a class="map-link" href="https://map.naver.com/p/search/%EC%9E%A5%EB%AF%B8%EB%A7%88%EC%9D%841%EB%8B%A8%EC%A7%80%EC%BD%94%EC%98%A4%EB%A1%B1%EC%95%84%ED%8C%8C%ED%8A%B8" target="_blank" rel="noopener">네이버 지도에서 위치 보기 ↗</a></div>
+              <div class="map-slot" data-lat="37.415426" data-lng="127.124417" data-q="장미1단지코오롱"><span class="map-load">펼칠 때 지도를 불러옵니다</span></div>
             </div>
           </div>
         </details>
@@ -2424,6 +2093,10 @@
                 </div>
               </div>
             </div>
+            <div class="map-box">
+              <div class="map-head"><span class="ttl"><span class="bar"></span>단지 위치 (대략)</span><a class="map-link" href="https://map.naver.com/p/search/%EA%B9%8C%EC%B9%98%EB%A7%88%EC%9D%84%EA%B1%B4%EC%98%81" target="_blank" rel="noopener">네이버 지도에서 위치 보기 ↗</a></div>
+              <div class="map-slot" data-lat="37.348114" data-lng="127.107823" data-q="까치건영"><span class="map-load">펼칠 때 지도를 불러옵니다</span></div>
+            </div>
           </div>
         </details>
       </td>
@@ -2484,6 +2157,10 @@
                   <a class="btn ghost" href="https://new.land.naver.com/complexes/3745" target="_blank" rel="noopener">매물 목록 보기</a>
                 </div>
               </div>
+            </div>
+            <div class="map-box">
+              <div class="map-head"><span class="ttl"><span class="bar"></span>단지 위치 (대략)</span><a class="map-link" href="https://map.naver.com/p/search/%EC%8B%A0%EC%A0%95%EB%A7%88%EC%9D%841%EB%8B%A8%EC%A7%80%EC%A3%BC%EA%B3%B5%EC%95%84%ED%8C%8C%ED%8A%B8" target="_blank" rel="noopener">네이버 지도에서 위치 보기 ↗</a></div>
+              <div class="map-slot" data-lat="37.322019" data-lng="127.091729" data-q="신정1단지주공"><span class="map-load">펼칠 때 지도를 불러옵니다</span></div>
             </div>
           </div>
         </details>
@@ -2546,6 +2223,10 @@
                 </div>
               </div>
             </div>
+            <div class="map-box">
+              <div class="map-head"><span class="ttl"><span class="bar"></span>단지 위치 (대략)</span><a class="map-link" href="https://map.naver.com/p/search/%EC%8B%A0%EC%A0%95%EB%A7%88%EC%9D%847%EB%8B%A8%EC%A7%80%EC%83%81%EB%A1%9D%EC%95%84%ED%8C%8C%ED%8A%B8" target="_blank" rel="noopener">네이버 지도에서 위치 보기 ↗</a></div>
+              <div class="map-slot" data-lat="37.321044" data-lng="127.089968" data-q="신정7단지상록"><span class="map-load">펼칠 때 지도를 불러옵니다</span></div>
+            </div>
           </div>
         </details>
       </td>
@@ -2607,6 +2288,10 @@
                 </div>
               </div>
             </div>
+            <div class="map-box">
+              <div class="map-head"><span class="ttl"><span class="bar"></span>단지 위치 (대략)</span><a class="map-link" href="https://map.naver.com/p/search/%EC%8B%A0%EC%A0%95%EB%A7%88%EC%9D%847%EB%8B%A8%EC%A7%80%EC%83%81%EB%A1%9D%EC%95%84%ED%8C%8C%ED%8A%B8" target="_blank" rel="noopener">네이버 지도에서 위치 보기 ↗</a></div>
+              <div class="map-slot" data-lat="37.321044" data-lng="127.089968" data-q="신정7단지상록"><span class="map-load">펼칠 때 지도를 불러옵니다</span></div>
+            </div>
           </div>
         </details>
       </td>
@@ -2662,6 +2347,10 @@
                   <a class="btn ghost" href="https://new.land.naver.com/complexes/2578" target="_blank" rel="noopener">매물 목록 보기</a>
                 </div>
               </div>
+            </div>
+            <div class="map-box">
+              <div class="map-head"><span class="ttl"><span class="bar"></span>단지 위치 (대략)</span><a class="map-link" href="https://map.naver.com/p/search/%EC%9D%B4%EB%A7%A4%EC%B4%8C2%EB%8B%A8%EC%A7%80%ED%95%9C%EC%8B%A0%EC%95%84%ED%8C%8C%ED%8A%B8" target="_blank" rel="noopener">네이버 지도에서 위치 보기 ↗</a></div>
+              <div class="map-slot" data-lat="37.388599" data-lng="127.125931" data-q="이매한신"><span class="map-load">펼칠 때 지도를 불러옵니다</span></div>
             </div>
           </div>
         </details>
@@ -2720,6 +2409,10 @@
                 </div>
               </div>
             </div>
+            <div class="map-box">
+              <div class="map-head"><span class="ttl"><span class="bar"></span>단지 위치 (대략)</span><a class="map-link" href="https://map.naver.com/p/search/%EC%9D%B4%EB%A7%A4%EC%B4%8C2%EB%8B%A8%EC%A7%80%ED%95%9C%EC%8B%A0%EC%95%84%ED%8C%8C%ED%8A%B8" target="_blank" rel="noopener">네이버 지도에서 위치 보기 ↗</a></div>
+              <div class="map-slot" data-lat="37.388599" data-lng="127.125931" data-q="이매한신"><span class="map-load">펼칠 때 지도를 불러옵니다</span></div>
+            </div>
           </div>
         </details>
       </td>
@@ -2777,6 +2470,10 @@
                 </div>
               </div>
             </div>
+            <div class="map-box">
+              <div class="map-head"><span class="ttl"><span class="bar"></span>단지 위치 (대략)</span><a class="map-link" href="https://map.naver.com/p/search/%EC%9D%B4%EB%A7%A4%EC%B4%8C2%EB%8B%A8%EC%A7%80%ED%95%9C%EC%8B%A0%EC%95%84%ED%8C%8C%ED%8A%B8" target="_blank" rel="noopener">네이버 지도에서 위치 보기 ↗</a></div>
+              <div class="map-slot" data-lat="37.388599" data-lng="127.125931" data-q="이매한신"><span class="map-load">펼칠 때 지도를 불러옵니다</span></div>
+            </div>
           </div>
         </details>
       </td>
@@ -2812,6 +2509,10 @@
                   <a class="btn ghost" href="https://new.land.naver.com/complexes/2392" target="_blank" rel="noopener">매물 목록 보기</a>
                 </div>
               </div>
+            </div>
+            <div class="map-box">
+              <div class="map-head"><span class="ttl"><span class="bar"></span>단지 위치 (대략)</span><a class="map-link" href="https://map.naver.com/p/search/%EC%95%84%EB%A6%84%EB%A7%88%EC%9D%844%EB%8B%A8%EC%A7%80%EB%91%90%EC%82%B0%EC%82%BC%ED%98%B8%EC%95%84%ED%8C%8C%ED%8A%B8" target="_blank" rel="noopener">네이버 지도에서 위치 보기 ↗</a></div>
+              <div class="map-slot" data-lat="37.400800" data-lng="127.121515" data-q="아름4단지두산삼호"><span class="map-load">펼칠 때 지도를 불러옵니다</span></div>
             </div>
           </div>
         </details>
@@ -2870,6 +2571,10 @@
                 </div>
               </div>
             </div>
+            <div class="map-box">
+              <div class="map-head"><span class="ttl"><span class="bar"></span>단지 위치 (대략)</span><a class="map-link" href="https://map.naver.com/p/search/%EC%95%84%EB%A6%84%EB%A7%88%EC%9D%844%EB%8B%A8%EC%A7%80%EB%91%90%EC%82%B0%EC%82%BC%ED%98%B8%EC%95%84%ED%8C%8C%ED%8A%B8" target="_blank" rel="noopener">네이버 지도에서 위치 보기 ↗</a></div>
+              <div class="map-slot" data-lat="37.400800" data-lng="127.121515" data-q="아름4단지두산삼호"><span class="map-load">펼칠 때 지도를 불러옵니다</span></div>
+            </div>
           </div>
         </details>
       </td>
@@ -2912,6 +2617,10 @@
                   <a class="btn ghost" href="https://new.land.naver.com/complexes/2392" target="_blank" rel="noopener">매물 목록 보기</a>
                 </div>
               </div>
+            </div>
+            <div class="map-box">
+              <div class="map-head"><span class="ttl"><span class="bar"></span>단지 위치 (대략)</span><a class="map-link" href="https://map.naver.com/p/search/%EC%95%84%EB%A6%84%EB%A7%88%EC%9D%844%EB%8B%A8%EC%A7%80%EB%91%90%EC%82%B0%EC%82%BC%ED%98%B8%EC%95%84%ED%8C%8C%ED%8A%B8" target="_blank" rel="noopener">네이버 지도에서 위치 보기 ↗</a></div>
+              <div class="map-slot" data-lat="37.400800" data-lng="127.121515" data-q="아름4단지두산삼호"><span class="map-load">펼칠 때 지도를 불러옵니다</span></div>
             </div>
           </div>
         </details>
@@ -2962,6 +2671,10 @@
                   <a class="btn ghost" href="https://new.land.naver.com/complexes/2229" target="_blank" rel="noopener">매물 목록 보기</a>
                 </div>
               </div>
+            </div>
+            <div class="map-box">
+              <div class="map-head"><span class="ttl"><span class="bar"></span>단지 위치 (대략)</span><a class="map-link" href="https://map.naver.com/p/search/%EC%9E%A5%EB%AF%B8%EB%A7%88%EC%9D%848%EB%8B%A8%EC%A7%80%ED%98%84%EB%8C%80%EC%95%84%ED%8C%8C%ED%8A%B8" target="_blank" rel="noopener">네이버 지도에서 위치 보기 ↗</a></div>
+              <div class="map-slot" data-lat="37.415571" data-lng="127.130002" data-q="장미8단지현대"><span class="map-load">펼칠 때 지도를 불러옵니다</span></div>
             </div>
           </div>
         </details>
@@ -3020,6 +2733,10 @@
                 </div>
               </div>
             </div>
+            <div class="map-box">
+              <div class="map-head"><span class="ttl"><span class="bar"></span>단지 위치 (대략)</span><a class="map-link" href="https://map.naver.com/p/search/%EC%9E%A5%EB%AF%B8%EB%A7%88%EC%9D%848%EB%8B%A8%EC%A7%80%ED%98%84%EB%8C%80%EC%95%84%ED%8C%8C%ED%8A%B8" target="_blank" rel="noopener">네이버 지도에서 위치 보기 ↗</a></div>
+              <div class="map-slot" data-lat="37.415571" data-lng="127.130002" data-q="장미8단지현대"><span class="map-load">펼칠 때 지도를 불러옵니다</span></div>
+            </div>
           </div>
         </details>
       </td>
@@ -3076,6 +2793,10 @@
                   <a class="btn ghost" href="https://new.land.naver.com/complexes/2229" target="_blank" rel="noopener">매물 목록 보기</a>
                 </div>
               </div>
+            </div>
+            <div class="map-box">
+              <div class="map-head"><span class="ttl"><span class="bar"></span>단지 위치 (대략)</span><a class="map-link" href="https://map.naver.com/p/search/%EC%9E%A5%EB%AF%B8%EB%A7%88%EC%9D%848%EB%8B%A8%EC%A7%80%ED%98%84%EB%8C%80%EC%95%84%ED%8C%8C%ED%8A%B8" target="_blank" rel="noopener">네이버 지도에서 위치 보기 ↗</a></div>
+              <div class="map-slot" data-lat="37.415571" data-lng="127.130002" data-q="장미8단지현대"><span class="map-load">펼칠 때 지도를 불러옵니다</span></div>
             </div>
           </div>
         </details>
@@ -3134,6 +2855,10 @@
                 </div>
               </div>
             </div>
+            <div class="map-box">
+              <div class="map-head"><span class="ttl"><span class="bar"></span>단지 위치 (대략)</span><a class="map-link" href="https://map.naver.com/p/search/%EA%B9%8C%EC%B9%98%EB%A7%88%EC%9D%84%EB%A1%AF%EB%8D%B0%EC%84%A0%EA%B2%BD%EC%95%84%ED%8C%8C%ED%8A%B8" target="_blank" rel="noopener">네이버 지도에서 위치 보기 ↗</a></div>
+              <div class="map-slot" data-lat="37.346883" data-lng="127.113361" data-q="까치롯데,선경"><span class="map-load">펼칠 때 지도를 불러옵니다</span></div>
+            </div>
           </div>
         </details>
       </td>
@@ -3191,6 +2916,10 @@
                 </div>
               </div>
             </div>
+            <div class="map-box">
+              <div class="map-head"><span class="ttl"><span class="bar"></span>단지 위치 (대략)</span><a class="map-link" href="https://map.naver.com/p/search/%EA%B9%8C%EC%B9%98%EB%A7%88%EC%9D%84%EB%A1%AF%EB%8D%B0%EC%84%A0%EA%B2%BD%EC%95%84%ED%8C%8C%ED%8A%B8" target="_blank" rel="noopener">네이버 지도에서 위치 보기 ↗</a></div>
+              <div class="map-slot" data-lat="37.346883" data-lng="127.113361" data-q="까치롯데,선경"><span class="map-load">펼칠 때 지도를 불러옵니다</span></div>
+            </div>
           </div>
         </details>
       </td>
@@ -3240,6 +2969,10 @@
                   <a class="btn ghost" href="https://new.land.naver.com/complexes/2591" target="_blank" rel="noopener">매물 목록 보기</a>
                 </div>
               </div>
+            </div>
+            <div class="map-box">
+              <div class="map-head"><span class="ttl"><span class="bar"></span>단지 위치 (대략)</span><a class="map-link" href="https://map.naver.com/p/search/%EA%B9%8C%EC%B9%98%EB%A7%88%EC%9D%84%EB%A1%AF%EB%8D%B0%EC%84%A0%EA%B2%BD%EC%95%84%ED%8C%8C%ED%8A%B8" target="_blank" rel="noopener">네이버 지도에서 위치 보기 ↗</a></div>
+              <div class="map-slot" data-lat="37.346883" data-lng="127.113361" data-q="까치롯데,선경"><span class="map-load">펼칠 때 지도를 불러옵니다</span></div>
             </div>
           </div>
         </details>
@@ -3298,6 +3031,10 @@
                 </div>
               </div>
             </div>
+            <div class="map-box">
+              <div class="map-head"><span class="ttl"><span class="bar"></span>단지 위치 (대략)</span><a class="map-link" href="https://map.naver.com/p/search/%EC%8B%A0%EC%A0%95%EB%A7%88%EC%9D%848%EB%8B%A8%EC%A7%80%ED%98%84%EB%8C%80%EC%84%B1%EC%9A%B0%EC%95%84%ED%8C%8C%ED%8A%B8" target="_blank" rel="noopener">네이버 지도에서 위치 보기 ↗</a></div>
+              <div class="map-slot" data-lat="37.318499" data-lng="127.089887" data-q="신정8단지현대성우"><span class="map-load">펼칠 때 지도를 불러옵니다</span></div>
+            </div>
           </div>
         </details>
       </td>
@@ -3317,7 +3054,7 @@
       <li><b>실거래 대비</b> — (최저 매물가 − 최근 실거래가) ÷ 최근 실거래가. <span style="color:#2563eb;font-weight:700">파랑</span>은 실거래보다 싼 호가, <span style="color:#dc2626;font-weight:700">빨강</span>은 비싼 호가입니다.</li>
       <li><b>연차</b> — 사용승인일 기준(네이버 표기 연차). <b>세대수</b>는 단지 전체 세대수입니다.</li>
       <li><b>매물 없음</b> — 네이버에 해당 평형 매물이 등록되지 않은 경우로, 추정값을 넣지 않았습니다.</li>
-      <li><b>중개사 연락처</b> — 요청에 따라 중개사 전화번호는 수집·표시하지 않습니다. 각 행의 <b>네이버 부동산 단지 열기</b>로 매물 상세에서 직접 확인하실 수 있습니다.</li><li><b>평형 라벨 색상</b> — 회색은 20~24평(25평 미만), 하늘색은 <b>25~29평(선호 평형)</b>, 남보라색은 30평대 이상입니다.</li><li><b>지역 색상</b> — 남색은 강남 수서, 그린 계열은 성남 분당(이매·야탑·미금 톤 구분), 버건디는 용인 수지입니다. 행 왼쪽 띠와 지역 칸 색으로 구분됩니다.</li><li><b>재건축 추진</b> — <b>★ 재건축 선정</b>(분당 이매촌1 2차 특별정비구역 선정), <b>★ 재건축 추진</b>(수서 까치·이매한신·아름4·장미1·까치롯데선경)을 표시했습니다.</li><li><b>역 도보</b> — 이매역·성남역 권역은 <b>역 이름이 붙은 배지</b>로, 그 밖의 단지(야탑·미금·수지)는 가장 가까운 역까지의 시간을 색으로 표시합니다(10분 미만 회색, 10~14분 연한 빨강, 15~19분 중간 빨강, 20분 이상 진한 빨강). 모두 카카오맵 도보 경로 기준 추정값입니다.</li><li><b>신규 추가 단지(2026.12.04)</b> — 이매역·성남역 생활권 500세대 이상 20~30평대 9개 단지 22개 평형을 추가했습니다: 이매금강·이매청구·이매진흥·아름1단지건영·아름5단지풍림(분당 이매) · 봇들9단지금호어울림·봇들7단지엔파트·봇들4단지·봇들3단지(분당 삼평·성남역). 아름2단지 한성(240세대)·아름3단지 태영(414세대)·봇들8단지(447세대)는 500세대 미만으로, 봇들1·2단지와 백현마을은 성남역 도보 20분을 넘어 제외했습니다.</li><li><b>역 라벨</b> — 단지명 아래 <b>이매역 도보 N분</b>(남보라)·<b>성남역 도보 N분</b>(청록) 배지로 가장 가까운 역과 도보 시간을 표시했습니다. 도보 시간은 카카오맵 도보 경로 기준 추정값이며, 실제와 다를 수 있습니다.</li><li><b>일부 평형의 매물 수</b> — 네이버 목록이 20건 단위로만 표시돼 20건을 넘는 평형은 &lsquo;20+&rsquo;, 평균 호가는 &lsquo;—&rsquo;로 두었습니다(봇들3단지 24평).</li>
+      <li><b>중개사 연락처</b> — 요청에 따라 중개사 전화번호는 수집·표시하지 않습니다. 각 행의 <b>네이버 부동산 단지 열기</b>로 매물 상세에서 직접 확인하실 수 있습니다.</li><li><b>평형 라벨 색상</b> — 회색은 20~24평(25평 미만), 하늘색은 <b>25~29평(선호 평형)</b>, 남보라색은 30평대 이상입니다.</li><li><b>지역 색상</b> — 남색은 강남 수서, 그린 계열은 성남 분당(이매·야탑·미금 톤 구분), 버건디는 용인 수지입니다. 행 왼쪽 띠와 지역 칸 색으로 구분됩니다.</li><li><b>재건축 추진</b> — <b>★ 재건축 선정</b>(분당 이매촌1 2차 특별정비구역 선정), <b>★ 재건축 추진</b>(수서 까치·이매한신·아름4·장미1·까치롯데선경)을 표시했습니다.</li><li><b>역 도보</b> — 이매역·성남역 권역은 <b>역 이름이 붙은 배지</b>로, 그 밖의 단지(야탑·미금·수지)는 가장 가까운 역까지의 시간을 색으로 표시합니다(10분 미만 회색, 10~14분 연한 빨강, 15~19분 중간 빨강, 20분 이상 진한 빨강). 모두 카카오맵 도보 경로 기준 추정값입니다.</li><li><b>단지 추가·제외(2026.12.04)</b> — 이매역·성남역 생활권 500세대 이상 20~30평대 9개 단지 22개 평형을 추가한 뒤(이매금강·이매청구·이매진흥·아름1단지건영·아름5단지풍림), 같은 날 분당 삼평 <b>봇들3·4·7·9단지 8개 평형</b>을 표에서 빼 지금은 <b>18개 단지 43개 평형</b>입니다. 아름2단지 한성(240세대)·아름3단지 태영(414세대)·봇들8단지(447세대)는 500세대 미만으로, 봇들1·2단지와 백현마을은 성남역 도보 20분을 넘어 제외했습니다.</li><li><b>역 라벨</b> — 단지명 아래 <b>이매역 도보 N분</b>(남보라)·<b>성남역 도보 N분</b>(청록) 배지로 가장 가까운 역과 도보 시간을 표시했습니다. 도보 시간은 카카오맵 도보 경로 기준 추정값이며, 실제와 다를 수 있습니다.</li><li><b>일부 평형의 매물 수</b> — 네이버 목록이 20건 단위로만 표시돼 20건을 넘는 평형은 &lsquo;20+&rsquo;로, 그 밖에 일부는 &lsquo;6+&rsquo;처럼 최소 건수만 적었습니다(이매한신 20평, 장미8단지현대 27평). 평균 호가는 20건을 넘는 평형만 &lsquo;—&rsquo;로 두었습니다. 실매물 합계 422건은 +로 표시된 평형을 최소값으로 더한 수치입니다.</li><li><b>단지 위치 지도</b> — 각 행을 펼치면 단지 대략 위치 지도가 나옵니다. 43개 지도를 한꺼번에 불러오지 않고 펼칠 때만 불러오며(지연 로딩), 좌표는 카카오맵 단지 위치 기준입니다. 지도가 보이지 않거나 크게 보고 싶으면 지도 박스 오른쪽 <b>네이버 지도에서 위치 보기</b>를 누르면 됩니다.</li>
     </ul>
     <p class="src">출처: 네이버페이 부동산 new.land.naver.com — 2026.12.04 조회 (단지 정보·매물 목록·시세/실거래가). 호가는 매일 바뀌며, 중개사 연락처는 표시하지 않습니다.</p>
   </div>
@@ -3453,6 +3190,32 @@
   });
 
   apply();
+})();
+</script>
+<script>
+(function () {
+  var ZOOM = 16;
+  function loadMap(slot) {
+    if (!slot || slot.getAttribute("data-loaded") === "1") return;
+    var lat = slot.getAttribute("data-lat"), lng = slot.getAttribute("data-lng");
+    if (!lat || !lng) return;
+    var q = slot.getAttribute("data-q") || "";
+    slot.setAttribute("data-loaded", "1");
+    var f = document.createElement("iframe");
+    f.src = "https://maps.google.com/maps?q=" + lat + "," + lng + "&z=" + ZOOM + "&hl=ko&output=embed";
+    f.loading = "lazy";
+    f.title = (q ? q + " " : "") + "위치 지도";
+    f.setAttribute("allowfullscreen", "");
+    f.setAttribute("referrerpolicy", "no-referrer-when-downgrade");
+    slot.innerHTML = "";
+    slot.appendChild(f);
+  }
+  document.addEventListener("toggle", function (e) {
+    var el = e.target;
+    if (!el || el.tagName !== "DETAILS" || !el.open) return;
+    loadMap(el.querySelector(".map-slot"));
+  }, true);
+  /* 주소에 #row-… 처럼 특정 행이 열린 채로 들어오는 경우는 없으므로 최초 로딩은 건너뛴다 */
 })();
 </script>
 </body>
