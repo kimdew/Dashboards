@@ -4680,7 +4680,7 @@
       cb.addEventListener("change", function () { pick(k, cb.checked); });
       var sw = document.createElement("i");
       sw.className = "sw";
-      if (on) sw.style.background = colors[k] || "#cbd5e1";
+      if (on) sw.style.background = sel.length > 1 ? (colors[k] || "#cbd5e1") : "#1e3a5f";
       var nm = document.createElement("span"); nm.className = "nm"; nm.textContent = m.name;
       var py = document.createElement("span"); py.className = "py"; py.textContent = m.py + "평";
       var dt = document.createElement("span"); dt.className = "dt"; dt.textContent = fmt(last[1]);
@@ -4748,7 +4748,7 @@
       var b = document.createElement("button");
       b.type = "button";
       b.className = "hist-leg";
-      var sw = document.createElement("i"); sw.className = "sw"; sw.style.background = colors[k];
+      var sw = document.createElement("i"); sw.className = "sw"; sw.style.background = sel.length > 1 ? colors[k] : "#1e3a5f";
       var nm = document.createElement("span"); nm.className = "nm"; nm.textContent = labelOf(k);
       var pv = document.createElement("span"); pv.className = "pv"; pv.textContent = fmt(last[1]);
       var ch = document.createElement("span");
