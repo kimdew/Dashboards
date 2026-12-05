@@ -4506,15 +4506,33 @@
     if (!S) return;
     var m = meta(key), pts = S.s;
     var last = pts[pts.length - 1], first = pts[0];
-    var min = pts[0][1], max = pts[0][1], minPt = pts[0], maxPt = pts[0];
+
+    // 같은 단지 다른 평형(체크 시) — Y 축 범위를 함께 맞춰야 선이 보인다.
+    var cmpSeries = [];
+    if (cmp && cmp.checked) {
+      KEYS.forEach(function (k) {
+        if (k !== key && k.split("|")[0] === m.cid && D.series[k].s.length > 1) {
+          cmpSeries.push({ k: k, s: D.series[k].s });
+        }
+      });
+    }
+
+    var domain = pts.slice();
+    cmpSeries.forEach(function (o) { domain = domain.concat(o.s); });
+    var min = domain[0][1], max = domain[0][1];
+    domain.forEach(function (p) {
+      if (p[1] < min) min = p[1];
+      if (p[1] > max) max = p[1];
+    });
+    var mainMin = pts[0][1], mainMax = pts[0][1], minPt = pts[0];
     pts.forEach(function (p) {
-      if (p[1] < min) { min = p[1]; minPt = p; }
-      if (p[1] > max) { max = p[1]; maxPt = p; }
+      if (p[1] < mainMin) { mainMin = p[1]; minPt = p; }
+      if (p[1] > mainMax) mainMax = p[1];
     });
 
     kpis.innerHTML = "";
     kpis.appendChild(kpi("현재 최저가", fmt(last[1]), last[0] + "", null));
-    kpis.appendChild(kpi("기간 최저 / 최고", fmt(min), "최고 " + fmt(max), null));
+    kpis.appendChild(kpi("기간 최저 / 최고", fmt(mainMin), "최고 " + fmt(mainMax), null));
     var diff = last[1] - first[1];
     var pct = first[1] ? (diff / first[1]) * 100 : 0;
     kpis.appendChild(kpi(
@@ -4562,20 +4580,17 @@
     }
 
     // 같은 단지 다른 평형(회색)
-    if (cmp && cmp.checked) {
-      KEYS.filter(function (k) { return k !== key && k.split("|")[0] === m.cid && D.series[k].s.length > 1; })
-        .forEach(function (k) {
-          var cs = D.series[k].s, dpath = "";
-          cs.forEach(function (p, idx) {
-            var px = X(tmin(p[0])), py = Y(p[1]);
-            dpath += (idx ? "L" : "M") + px.toFixed(1) + " " + py.toFixed(1) + " ";
-          });
-          el("path", { d: dpath, fill: "none", stroke: "#cbd5e1", "stroke-width": 1.3, "stroke-dasharray": "3 3" }, svg);
-          var lp = cs[cs.length - 1];
-          el("text", { x: X(tmin(lp[0])) - 2, y: Y(lp[1]) - 4, "text-anchor": "end", "font-size": 9, "font-weight": 800, fill: "#a8b6c6" }, svg)
-            .textContent = D.series[k].py + "평";
-        });
-    }
+    cmpSeries.forEach(function (o) {
+      var cs = o.s, dpath = "";
+      cs.forEach(function (p, idx) {
+        var px = X(tmin(p[0])), py = Y(p[1]);
+        dpath += (idx ? "L" : "M") + px.toFixed(1) + " " + py.toFixed(1) + " ";
+      });
+      el("path", { d: dpath, fill: "none", stroke: "#cbd5e1", "stroke-width": 1.3, "stroke-dasharray": "3 3" }, svg);
+      var lp = cs[cs.length - 1];
+      el("text", { x: Math.min(X(tmin(lp[0])), W - R) - 2, y: Y(lp[1]) - 4, "text-anchor": "end", "font-size": 9, "font-weight": 800, fill: "#a8b6c6" }, svg)
+        .textContent = D.series[o.k].py + "평";
+    });
 
     // 꾀은선: 구간별 색(하락 파랑·상승 빨강·보합 회색)
     for (var j = 1; j < pts.length; j++) {
@@ -4618,7 +4633,7 @@
     var mx = X(tmin(minPt[0])), my = Y(minPt[1]);
     el("circle", { cx: mx, cy: my, r: 5.2, fill: "none", stroke: "#2563eb", "stroke-width": 1.4, "stroke-dasharray": "2 2" }, svg);
     el("text", { x: mx + (mx > W - 70 ? -8 : 8), y: my + (my < T + 16 ? 14 : -7), "text-anchor": mx > W - 70 ? "end" : "start", "font-size": 9.5, "font-weight": 800, fill: "#2563eb" }, svg)
-      .textContent = "최저 " + fmt(min);
+      .textContent = "최저 " + fmt(mainMin);
   }
 
   sel.addEventListener("change", render);
