@@ -4619,13 +4619,6 @@
     el("circle", { cx: mx, cy: my, r: 5.2, fill: "none", stroke: "#2563eb", "stroke-width": 1.4, "stroke-dasharray": "2 2" }, svg);
     el("text", { x: mx + (mx > W - 70 ? -8 : 8), y: my + (my < T + 16 ? 14 : -7), "text-anchor": mx > W - 70 ? "end" : "start", "font-size": 9.5, "font-weight": 800, fill: "#2563eb" }, svg)
       .textContent = "최저 " + fmt(min);
-
-    // 억 단위 표기
-    if (!svg.querySelector(".unit")) {
-      var u = el("text", { x: L - 6, y: T - 2, "text-anchor": "end", "font-size": 9, "font-weight": 800, fill: "#cbd5e1" }, svg);
-      u.setAttribute("class", "unit");
-      u.textContent = "억";
-    }
   }
 
   sel.addEventListener("change", render);
