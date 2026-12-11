@@ -38,6 +38,9 @@ INLINE_RE = re.compile(
 
 REGION_LABEL = {
     "suseo": "강남 수서",
+    "gangnam-suseo": "강남 수서",
+    "gangnam-ilwon": "강남 일원",
+    "songpa-munjeong": "송파 문정",
     "bundang-imae": "분당 이매",
     "bundang-yatap": "분당 야탑",
     "bundang-migeum": "분당 미금",
